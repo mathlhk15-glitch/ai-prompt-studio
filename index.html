@@ -279,10 +279,72 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 .dock .dc b{color:var(--mustard);font-family:var(--serif);font-size:20px}
 .dock .btn{min-height:44px;padding:6px 14px;box-shadow:none;font-size:15px}
 
+/* ── mode ── */
+body:not(.expert) .expert-only{display:none!important}
+body.expert .easy-only{display:none!important}
+.modebtn{flex:none;margin-left:auto;border:1.5px solid var(--paper);background:transparent;color:var(--paper);min-height:40px;padding:4px 12px;font-weight:700;font-size:14px;cursor:pointer;border-radius:2px}
+body.expert .modebtn{margin-left:8px}
+.modebtn:hover{background:#ffffff1a}
+
+/* ── easy mode ── */
+.easy{max-width:1100px;margin:auto;padding:clamp(20px,4vw,44px) 16px 60px}
+.easy-head{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:8px}
+.easy-head h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,6.4vw,62px);line-height:1.15;margin:0;letter-spacing:-.03em}
+.easy-head h1 em{font-style:normal;color:var(--red);background:linear-gradient(transparent 62%,var(--mustard) 62% 92%,transparent 92%)}
+.lead2{margin:0;color:var(--ink2);font-size:clamp(16px,2vw,19px)}
+.howto{list-style:none;margin:0;padding:0;display:flex;gap:6px;grid-row:span 2;align-self:center}
+.howto li{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:15px;gap:4px}
+.howto li b{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:24px;background:var(--card)}
+.howto li:not(:last-child)::after{content:'';}
+.howto li.on b{background:var(--mustard)}
+.estep{padding:26px 0 8px}
+.estep h2{display:flex;align-items:center;gap:12px;font-size:clamp(21px,3vw,27px);margin:0 0 14px;font-weight:800}
+.en{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:22px}
+.estep.done .en{background:var(--mustard);color:var(--ink)}
+.egrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ecard{border:2px solid var(--ink);background:var(--card);border-radius:4px;padding:14px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:112px;justify-content:center;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.ecard:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.ecard .ic{font-size:34px;line-height:1.1}
+.ecard b{font-size:17px}
+.ecard small{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.ecard[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red);transform:translate(-2px,-2px)}
+.ecard[aria-pressed=true] small{color:#d8d1c3}
+#eTask{width:100%;border:3px solid var(--ink);background:#fff;border-radius:4px;padding:14px;font-size:18px;line-height:1.6;resize:vertical}
+.ehint{margin:12px 0 6px;font-size:14.5px;color:var(--ink2)}
+.eex{display:flex;flex-wrap:wrap;gap:8px}
+.eex button{border:1.5px dashed var(--ink);background:var(--paper2);padding:8px 12px;min-height:44px;border-radius:4px;cursor:pointer;font-size:15px;text-align:left}
+.eex button:hover{background:#fff}
+.etip{background:#fbf0d6;border-left:5px solid var(--mustard);padding:10px 14px;margin:12px 0 0;font-size:15.5px}
+.etog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.etog button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--ink);background:var(--card);padding:12px;min-height:64px;border-radius:4px;cursor:pointer}
+.etog .sw{flex:none;width:44px;height:26px;border-radius:13px;background:#cfc7b7;position:relative;transition:background .2s}
+.etog .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.etog button[aria-pressed=true]{background:#fff;box-shadow:3px 3px 0 var(--red)}
+.etog button[aria-pressed=true] .sw{background:var(--red)}
+.etog button[aria-pressed=true] .sw::after{left:21px}
+.etog b{display:block;font-size:16px}
+.etog small{color:var(--ink2);font-size:13.5px}
+.eprivacy{margin:14px 0 0;font-size:14.5px;color:var(--ink2)}
+.ebig{width:100%;min-height:68px;font-size:22px;box-shadow:5px 5px 0 var(--ink)}
+.ebig2{width:100%;margin-top:10px;min-height:52px}
+.eai{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.eai a{border:2px solid var(--ink);background:var(--card);text-align:center;padding:12px 6px;min-height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink);text-decoration:none;border-radius:4px}
+.eai a:hover{background:var(--paper2)}
+.paste{list-style:none;counter-reset:ps;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.paste li{counter-increment:ps;background:var(--card);border:1.5px solid #b3aa98;padding:10px 12px;font-size:15px;border-radius:4px}
+.paste li::before{content:counter(ps);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:800;margin-right:8px}
+.epre{margin-top:16px}
+.epre summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink2)}
+#eOut{width:100%;border:1.5px solid var(--ink);background:var(--card);padding:12px;font-size:14.5px;line-height:1.6;border-radius:4px}
+.toexpert{margin-top:36px;border-top:2px dashed #b3aa98;padding-top:16px;color:var(--ink2);font-size:15px}
+.toexpert button{border:0;background:none;color:var(--red-ink);font-weight:800;text-decoration:underline;cursor:pointer;font-size:15px;min-height:44px}
+.copied{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.03)}}
+
 /* ── responsive ── */
 @media(max-width:899px){
-  .dock{display:flex}
-  body{padding-bottom:72px}
+  body.expert .dock{display:flex}
+  body.expert{padding-bottom:72px}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .hero,.diag,.work,.relay,.evi,.store{grid-template-columns:minmax(0,1fr)}
   .art{max-width:280px;margin-top:4px}
@@ -290,6 +352,13 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
   .flowtabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
   .flowtabs button{flex:0 0 210px}
   .brand{font-size:15px}
+}
+@media(max-width:899px){
+  .egrid{grid-template-columns:repeat(2,1fr)}
+  .etog,.paste{grid-template-columns:1fr}
+  .eai{grid-template-columns:repeat(2,1fr)}
+  .easy-head{grid-template-columns:1fr}
+  .howto{grid-row:auto;order:3}
 }
 @media(max-width:520px){
   .stats div{margin-right:14px;padding-right:0}
@@ -316,24 +385,58 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </style>
 </head>
 <body>
-<a class="skip" href="#workshop">조판대로 바로 가기</a>
+<a class="skip" href="#easy">본문 바로 가기</a>
 
 <header class="topbar">
   <div class="in">
     <a class="brand" href="#top">AI 프롬프트 <b>작업실</b></a>
-    <nav class="topnav" aria-label="주요 메뉴">
+    <nav class="topnav expert-only" aria-label="주요 메뉴">
       <a href="#diag"><span>01</span>진단</a>
       <a href="#workshop"><span>02</span>조판</a>
       <a href="#relay"><span>03</span>릴레이</a>
       <a href="#evidence"><span>04</span>근거</a>
       <a href="#store"><span>05</span>보관</a>
     </nav>
+    <button class="modebtn" id="modeBtn" type="button">전문가 모드 ▸</button>
   </div>
 </header>
 
 <main id="top">
+<!-- ── EASY MODE ── -->
+<section class="easy easy-only" id="easy" aria-labelledby="easyT">
+  <div class="easy-head">
+    <h1 id="easyT">AI에게 <em>똑똑하게</em><br>부탁하기</h1>
+    <ol class="howto" aria-label="사용 순서"><li id="h1"><b>1</b>고르기</li><li id="h2"><b>2</b>적기</li><li id="h3"><b>3</b>복사</li></ol>
+    <p class="lead2">고르고, 적고, 복사하면 끝! AI가 더 꼼꼼하게 일하도록 부탁 글을 대신 만들어 드려요.</p>
+  </div>
+  <div class="estep" id="es1">
+    <h2><span class="en">1</span>무엇을 도와줄까요?</h2>
+    <div class="egrid" id="eTasks" role="group" aria-label="도움 종류"></div>
+  </div>
+  <div class="estep" id="es2">
+    <h2><span class="en">2</span>부탁할 일을 한 줄로 적어요</h2>
+    <label for="eTask" class="hidden">부탁할 일</label>
+    <textarea id="eTask" rows="3" placeholder="예: 학부모님께 보낼 겨울방학 안내 카톡을 써 줘"></textarea>
+    <p class="ehint">👇 누르면 예시가 들어가요. 그대로 써도 되고 고쳐도 돼요.</p>
+    <div class="eex" id="eEx"></div>
+    <p class="etip" id="eTip" hidden></p>
+    <div class="etog" id="eTog" role="group" aria-label="추가 선택"></div>
+    <p class="eprivacy">🔒 학생 이름, 전화번호, 성적 같은 개인정보는 적지 마세요.</p>
+  </div>
+  <div class="estep" id="es3">
+    <h2><span class="en">3</span>복사해서 AI에 붙여 넣어요</h2>
+    <button class="btn red ebig" id="eCopy" type="button">📋 복사하기</button>
+    <button class="btn ebig2" id="eShare" type="button" hidden>📤 카톡 등으로 보내기</button>
+    <div class="eai"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity 열기</a></div>
+    <ol class="paste" aria-label="붙여 넣는 방법"><li>위에서 AI를 하나 열어요</li><li>입력칸을 <b>길게 눌러</b> ‘붙여넣기’</li><li>보내기 버튼을 누르면 끝!</li></ol>
+    <p class="etip" id="eMore" hidden>💡 중요한 일이라면 같은 글을 <b>다른 AI에도</b> 붙여 넣어 두 답을 비교해 보세요. 숫자·날짜·규정은 공식 사이트에서 한 번 더 확인하세요.</p>
+    <details class="epre"><summary>AI에게 갈 부탁 글 미리 보기</summary><textarea id="eOut" rows="12" readonly aria-label="AI에게 갈 부탁 글"></textarea></details>
+  </div>
+  <p class="toexpert">블록을 직접 고르고, 순서를 바꾸고, 여러 AI로 교차검증하고 싶다면 → <button id="toExpert" type="button">전문가 모드 열기</button></p>
+</section>
+
 <!-- ── HERO ── -->
-<section class="hero" aria-labelledby="heroTitle">
+<section class="expert-only hero" aria-labelledby="heroTitle">
   <div>
     <p class="eyebrow">AI 활용 도구 · 개인 및 교직원용</p>
     <h1 id="heroTitle">질문을<br><em>조립</em>하면<br>답이 <span class="hl">달라진다</span></h1>
@@ -370,7 +473,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </section>
 
 <!-- ── 01 DIAGNOSIS ── -->
-<section class="band" id="diag" aria-labelledby="diagT">
+<section class="expert-only band" id="diag" aria-labelledby="diagT">
  <div class="sec">
   <div class="sechead"><span class="secno" aria-hidden="true">01</span><h2 id="diagT">무엇을 쌓을지 모르겠다면</h2><p>세 가지만 고르면 상황에 맞는 블록 조합을 추천합니다.</p></div>
   <div class="diag">
@@ -396,7 +499,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </section>
 
 <!-- ── 02 WORKSHOP ── -->
-<section class="sec" id="workshop" aria-labelledby="workT">
+<section class="expert-only sec" id="workshop" aria-labelledby="workT">
   <div class="sechead"><span class="secno" aria-hidden="true">02</span><h2 id="workT">블록을 골라 조판하기</h2><p>왼쪽에서 블록을 고르면 오른쪽 조판대에 순서대로 쌓입니다. 이 작업실은 프롬프트만 만들며, AI에 자동으로 보내지 않습니다.</p></div>
   <p class="muted" style="margin:0 0 6px">자주 쓰는 조합</p>
   <div class="quick" id="quick" role="group" aria-label="자주 쓰는 조합"></div>
@@ -456,7 +559,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </section>
 
 <!-- ── 03 RELAY ── -->
-<section class="band dark" id="relay" aria-labelledby="relayT">
+<section class="expert-only band dark" id="relay" aria-labelledby="relayT">
  <div class="sec">
   <div class="sechead"><span class="secno" aria-hidden="true">03</span><h2 id="relayT">교차검증 릴레이</h2><p>중요한 일은 한 AI로 끝내지 마세요. 단계별 질문을 복사해 서로 다른 AI에 차례로 넘깁니다. 02 조판대의 ‘하고 싶은 일’과 ‘배경’이 함께 들어갑니다.</p></div>
   <div class="relay">
@@ -474,7 +577,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </section>
 
 <!-- ── 04 EVIDENCE ── -->
-<section class="sec" id="evidence" aria-labelledby="eviT">
+<section class="expert-only sec" id="evidence" aria-labelledby="eviT">
   <div class="sechead"><span class="secno" aria-hidden="true">04</span><h2 id="eviT">왜 이렇게 하나요? — 근거 노트</h2><p>작업실의 설계는 아래 연구 결과에 기반합니다. 기준일 2026.11.30.</p></div>
   <div class="evi">
     <div class="evi-side">
@@ -513,7 +616,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 </section>
 
 <!-- ── 05 STORE ── -->
-<section class="band" id="store" aria-labelledby="storeT">
+<section class="expert-only band" id="store" aria-labelledby="storeT">
  <div class="sec">
   <div class="sechead"><span class="secno" aria-hidden="true">05</span><h2 id="storeT">보관함</h2><p>복사 기록, 내 블록, 백업은 모두 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p></div>
   <div class="store">
@@ -537,7 +640,7 @@ dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
 
 <footer><div class="in"><span><b>AI 프롬프트 작업실</b> · 개인 및 교직원용 질문 조판소</span><span>근거 기준일 2026.11.30 · 저장은 이 브라우저에만</span></div></footer>
 
-<div class="dock" id="dock" aria-label="조판 상태">
+<div class="dock expert-only" id="dock" aria-label="조판 상태">
   <span class="dc">조판 <b id="dockCount">0</b>개</span>
   <a class="btn ghost" href="#press" style="color:var(--paper);border-color:var(--paper)">조판대 ↓</a>
   <button class="btn red" id="dockCopy" type="button">복사</button>
@@ -827,7 +930,60 @@ $('reset').onclick=()=>{if(confirm('추가·수정·즐겨찾기를 모두 지�
 /* 모바일 하단 도크: 조판대가 보이면 숨김 */
 if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>$('dock').classList.toggle('away',e.isIntersecting)),{threshold:.15}).observe($('press'))}
 
-renderBanner();renderDiag();render();generate();renderRelay();renderHist();
+/* ───────── 쉬운 모드 ───────── */
+const easyTasks=[
+ {id:'write',ic:'✍️',t:'글 쓰기',s:'카톡·안내문·보고서',ids:['write'],ex:['학부모님께 보낼 겨울방학 안내 카톡을 써 줘','교직원 회의 결과를 짧은 보고서로 정리해 줘','동아리 발표회 초대 글을 써 줘']},
+ {id:'learn',ic:'📚',t:'쉽게 배우기',s:'어려운 말·사용법',ids:['learn'],ex:['고교학점제가 뭔지 쉽게 알려 줘','엑셀에서 VLOOKUP 쓰는 법을 알려 줘','2028 대입에서 무엇이 달라지는지 알려 줘']},
+ {id:'summary',ic:'📄',t:'자료 요약',s:'공문·PDF 핵심만',ids:['summary'],ex:['첨부한 공문에서 내가 해야 할 일만 뽑아 줘','이 연수 자료를 5줄로 요약해 줘','모집요강에서 날짜와 지원 조건만 정리해 줘'],tip:'📎 요약할 파일은 AI 채팅창에 직접 첨부하세요.'},
+ {id:'decide',ic:'⚖️',t:'고르기',s:'뭐가 더 나을까?',ids:['decide'],ex:['다낭 패키지여행과 자유여행 중 뭐가 나을지 비교해 줘','교육청 공모에 참여할지 말지 판단해 줘','노트북 두 개 중 어떤 걸 살지 골라 줘']},
+ {id:'idea',ic:'🗣️',t:'여러 의견 듣기',s:'찬성·반대 다 들어 보기',ids:['debate'],ex:['야간자율학습 운영 방법을 여러 입장에서 이야기해 줘','신입생 홍보 방법을 여러 관점에서 토론해 줘','학교 축제를 어떻게 운영할지 찬반 의견을 줘']},
+ {id:'plan',ic:'🗺️',t:'계획 세우기',s:'행사·사업·공부',ids:['strategy'],ex:['겨울방학 공부 계획을 세워 줘','입학설명회 준비 계획을 세워 줘','1년 진로 활동 계획을 짜 줘']},
+ {id:'check',ic:'🔍',t:'틀린 곳 찾기',s:'오타·오류·빠진 것',ids:['qa'],ex:['첨부한 안내문에서 틀린 곳을 찾아 줘','이 웹페이지가 휴대폰에서 잘 되는지 점검해 줘','보고서에 있는 숫자가 맞는지 확인해 줘'],tip:'📎 검사할 파일은 AI 채팅창에 직접 첨부하세요.'},
+ {id:'fact',ic:'✅',t:'사실 확인',s:'진짜 맞는 정보일까?',ids:['fact'],ex:['이 뉴스 내용이 사실인지 확인해 줘','2027 수시 원서 접수 기간이 맞는지 확인해 줘','이 규정이 지금도 그대로인지 알려 줘'],tip:'🌐 인터넷 검색이 되는 AI(ChatGPT 검색, Perplexity 등)에 붙여 넣으세요.'},
+ {id:'web',ic:'💻',t:'웹페이지 만들기',s:'학생·학부모용',ids:['html'],ex:['겨울방학 학습 안내 웹페이지를 만들어 줘','진로 흥미 검사 웹페이지를 만들어 줘','동아리 소개 웹페이지를 만들어 줘']},
+ {id:'seteuk',ic:'🎓',t:'세특 다듬기',s:'선생님용',ids:['seteuk'],paste:'(활동 기록이나 세특 초안을 여기에 붙여 넣으세요)',ex:['국어 수업 활동 기록으로 세특을 다듬어 줘','수학 탐구 보고서 내용으로 세특 초안을 써 줘','과학 실험 활동 기록을 세특 문장으로 바꿔 줘'],tip:'✏️ 복사한 뒤, AI 채팅창의 “여기에 붙여 넣으세요” 자리에 활동 기록을 넣어 주세요. 학생 이름은 꼭 지우세요.'}
+];
+const easyOpts=[['unsure','🤔','생각이 아직 정리 안 됐어요','AI가 먼저 몇 가지 물어봐요'],['important','⚠️','틀리면 큰일 나요','한 번 더 꼼꼼히 확인해요'],['simple','🐣','아주 쉽게 답해 줘','짧고 쉬운 말로 받아요']];
+let eSel=null, eOpt={unsure:false,important:false,simple:false}, eCopied=false;
+function easyFill(body){return body.replace(/\[배경 및 조건\]/g,'[자료]').replace(VAR_RE,(a,name,def)=>{name=name.trim();return (def&&def.trim())||`[부탁할 일]에 적은 ${name}`})}
+function easyCompose(){const t=easyTasks.find(x=>x.id===eSel);const task=$('eTask').value.trim();let ids=t?t.ids.slice():[];
+  if(eOpt.unsure)ids.unshift('clarify');
+  if(eOpt.important){if(t&&['decide','idea','plan'].includes(t.id))ids.push('devil');if(!ids.includes('fact'))ids.push('fact')}
+  ids=ids.filter((v,i,a)=>a.indexOf(v)===i);
+  const parts=[];if(task)parts.push('[부탁할 일]\n'+task);
+  if(t&&t.paste)parts.push('[자료]\n'+t.paste);
+  ids.forEach((id,i)=>{const p=base.find(b=>b.id===id);if(p)parts.push(`[${i+1}. ${p.name}]\n${easyFill(p.body)}`)});
+  if(eOpt.simple)parts.push('[답하는 방식]\n초등학생도 이해할 수 있게 쉬운 말로 짧게 답해 줘. 어려운 말은 풀어서 설명하고 예시를 들어 줘.');
+  if(parts.length)parts.push(COMMON);
+  return parts.join('\n\n')}
+function renderEasy(){
+  const g=$('eTasks');g.replaceChildren();
+  easyTasks.forEach(t=>{const b=btn('',()=>{eSel=eSel===t.id?null:t.id;eCopied=false;renderEasy();if(eSel&&window.innerWidth<900)$('es2').scrollIntoView({behavior:'smooth',block:'start'})},'ecard');b.append(el('span',t.ic,'ic'),el('b',t.t),el('small',t.s));b.setAttribute('aria-pressed',String(eSel===t.id));g.append(b)});
+  const t=easyTasks.find(x=>x.id===eSel);
+  const ex=t?t.ex:['학부모님께 보낼 겨울방학 안내 카톡을 써 줘','고교학점제가 뭔지 쉽게 알려 줘','다낭 패키지여행과 자유여행 중 뭐가 나을지 비교해 줘'];
+  $('eEx').replaceChildren(...ex.map(x=>btn(x,()=>{$('eTask').value=x;eCopied=false;updateEasy()})));
+  $('eTip').hidden=!(t&&t.tip);if(t&&t.tip)$('eTip').textContent=t.tip;
+  $('eTog').replaceChildren(...easyOpts.map(([k,ic,title,sub])=>{const b=btn('',()=>{eOpt[k]=!eOpt[k];eCopied=false;renderEasy()});const tx=el('span');tx.append(el('b',ic+' '+title),el('small',sub));b.append(el('span','','sw'),tx);b.setAttribute('aria-pressed',String(eOpt[k]));return b}));
+  updateEasy()}
+function updateEasy(){$('eOut').value=easyCompose();const hasTask=!!$('eTask').value.trim();
+  $('es1').classList.toggle('done',!!eSel);$('es2').classList.toggle('done',hasTask);$('es3').classList.toggle('done',eCopied);
+  $('h1').classList.toggle('on',!!eSel);$('h2').classList.toggle('on',hasTask);$('h3').classList.toggle('on',eCopied);
+  $('eMore').hidden=!eOpt.important}
+$('eTask').addEventListener('input',()=>{eCopied=false;updateEasy()});
+$('eCopy').onclick=async()=>{if(!$('eTask').value.trim()){notify('2번에 부탁할 일을 먼저 적어 주세요. 예시를 눌러도 돼요.');$('eTask').focus();return}
+  const t=easyTasks.find(x=>x.id===eSel);const ok=await copyText($('eOut').value,(t?t.t+': ':'')+$('eTask').value.trim());
+  if(ok){eCopied=true;updateEasy();const b=$('eCopy');b.textContent='✅ 복사 완료! AI에 붙여 넣으세요';b.classList.remove('copied');void b.offsetWidth;b.classList.add('copied');setTimeout(()=>{b.textContent='📋 복사하기'},3500)}
+  else{const d=document.querySelector('.epre');d.open=true;$('eOut').focus();$('eOut').select();notify('이 앱에서는 자동 복사가 안 돼요. 아래 글을 길게 눌러 직접 복사해 주세요.')}};
+if(navigator.share){$('eShare').hidden=false;$('eShare').onclick=()=>{if(!$('eTask').value.trim()){notify('2번에 부탁할 일을 먼저 적어 주세요.');return}navigator.share({text:$('eOut').value}).catch(()=>{})}}
+
+/* 모드 전환 */
+const MODE='ai-prompt-studio-mode';
+function setMode(m,scroll){document.body.classList.toggle('expert',m==='expert');store.set(MODE,m);$('modeBtn').textContent=m==='expert'?'◂ 쉬운 모드':'전문가 모드 ▸';if(scroll)window.scrollTo(0,0)}
+$('modeBtn').onclick=()=>setMode(document.body.classList.contains('expert')?'easy':'expert',true);
+$('toExpert').onclick=()=>setMode('expert',true);
+setMode(store.get(MODE,'easy')==='expert'?'expert':'easy',false);
+
+renderEasy();renderBanner();renderDiag();render();generate();renderRelay();renderHist();
 })();
 </script>
 </body>
