@@ -1,19 +1,569 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 프롬프트 작업실</title><style>
-:root{--navy:#162b46;--blue:#145cc5;--bg:#f3f6fa;--line:#d7e0eb;--muted:#52647a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.65 system-ui,'Malgun Gothic',sans-serif}header{background:var(--navy);color:white;padding:32px 20px}header>div,main{max-width:1200px;margin:auto}h1{font-size:clamp(26px,5vw,38px);margin:0}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0}p{margin:6px 0}main{padding:20px 16px 60px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#edf4ff;padding:14px;border-radius:12px}.num{font-weight:800;color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #b8c8da;border-radius:9px;color:var(--navy);padding:9px 13px;font-weight:650;min-height:44px}button:hover{background:#eaf2ff}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.active{background:#dceaff;border-color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e7a531;outline-offset:2px}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #aebed0;border-radius:8px;padding:10px;background:white;color:var(--navy)}textarea{resize:vertical;line-height:1.6}label{display:block;font-weight:650;margin-top:10px}.muted,small{color:var(--muted);font-size:14px}.tag{font-size:12px;color:#24538a;background:#eaf2fc;border-radius:5px;padding:2px 7px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.item.selected{border:2px solid var(--blue);background:#f5f9ff}.item .toolbar{margin-bottom:0}.item button{font-size:14px;padding:6px 10px}.item h3{display:inline}.output{min-height:290px;background:#f8fafc!important}.sticky{position:sticky;top:12px}.notice{background:#fff5df;padding:12px;border-radius:8px;color:#684a13}.selectedlist{padding:8px 0}.selectedlist>div{display:flex;align-items:center;gap:6px;margin:5px 0}.selectedlist span{flex:1}.selectedlist button{min-height:36px;padding:4px 10px}.hidden{display:none!important}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;width:min(680px,94vw);max-height:90vh;overflow:auto}dialog::backdrop{background:#14243b99}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#162b46;color:white;padding:12px 20px;border-radius:12px;z-index:10;max-width:90vw}details{margin:10px 0}summary{cursor:pointer;font-weight:700}a{color:var(--blue)}@media(max-width:760px){.layout,.steps{grid-template-columns:1fr}.sticky{position:static}.panel{padding:15px}header{padding:22px 16px}}@media print{header,.no-print,#libraryPanel,button{display:none!important}.layout{display:block}.sticky{position:static}textarea{height:500px}}</style></head><body><header><div><p>AI 활용 도구 · 개인 및 교직원용</p><h1>AI 프롬프트 작업실</h1><p>질문을 잘 만드는 일부터 결과를 검증하는 일까지, 골라서 복사하면 끝!</p></div></header><main>
-<section class="panel"><h2>처음이라면 이렇게 하세요</h2><div class="steps"><div class="step"><span class="num">STEP 1</span><h3>하고 싶은 일 고르기</h3><p>아래에서 필요한 도움을 선택하세요.</p></div><div class="step"><span class="num">STEP 2</span><h3>내 상황 적기</h3><p>무엇을 하고 싶은지 한 문장으로 적으세요. 비워도 됩니다.</p></div><div class="step"><span class="num">STEP 3</span><h3>복사해서 AI에 붙이기</h3><p>복사 버튼을 누른 뒤 ChatGPT, Claude, Gemini 채팅창에 붙여 넣고 전송하세요.</p></div></div><details><summary>예시를 보고 따라 하기</summary><p>‘의사결정’을 선택하고, 하고 싶은 일에 ‘학교 축제 운영 방법을 비교해 줘’라고 적은 뒤 복사합니다. AI 채팅창에 붙여 넣으면 됩니다. 자료가 있다면 AI 채팅창에 직접 첨부하세요.</p><p>이 작업실은 프롬프트를 만들어 주는 도구이며 AI에 자동으로 연결하거나 질문을 보내지 않습니다.</p></details></section>
-<section class="panel"><h2>빠른 선택</h2><div class="toolbar" id="quick"></div><p class="muted">버튼을 누르면 추천 프롬프트가 선택됩니다. 여러 개를 조합할 수도 있습니다.</p></section>
-<div class="layout"><section class="panel" id="libraryPanel"><h2>1. 프롬프트 고르기 <span id="count" class="muted"></span></h2><input id="search" aria-label="프롬프트 검색" placeholder="검색: 검수, 여행, 학교, 투자…"><div class="toolbar"><select id="category" aria-label="분류"></select><button id="favFilter" aria-pressed="false">☆ 즐겨찾기만</button></div><div class="toolbar"><button id="add" class="primary">＋ 내 프롬프트 추가</button><button id="clearSelection">선택 해제</button></div><div id="items"></div></section>
-<section class="panel sticky" id="builder"><h2>2. 내 질문 만들기</h2><label for="task">무엇을 하고 싶나요? (선택)</label><textarea id="task" rows="3" placeholder="예: 학교 설명회 자료를 학부모가 이해하기 쉽게 검토해 줘."></textarea><details><summary>더 자세히 설정하기 (선택)</summary><label for="context">배경·자료·조건</label><textarea id="context" rows="3" placeholder="예: 고등학교, 대상은 중3 학부모, 예산 100만원"></textarea><label for="format">원하는 결과 형식</label><select id="format"><option value="">AI가 적절히 결정</option><option>표와 핵심 요약</option><option>실행 체크리스트</option><option>보고서</option><option>메신저용 문장</option><option>단계별 매뉴얼</option><option>HTML 파일</option></select><label><input type="checkbox" id="common" checked> 공통 품질 원칙 포함</label><label><input type="checkbox" id="reusable"> 반복 사용용 프롬프트도 작성하도록 요청</label></details><h3 style="margin-top:16px">선택한 프롬프트 (위에서 아래 순서)</h3><div id="selected" class="selectedlist"></div><div class="toolbar"><button id="generate">다시 만들기</button><button id="copy" class="primary">📋 완성된 질문 복사</button></div><p class="muted" id="outputHint">아래 문장은 자유롭게 수정할 수 있습니다. 선택이나 입력을 변경하면 다시 생성됩니다.</p><textarea id="output" class="output" rows="12" aria-label="완성된 프롬프트" placeholder="프롬프트를 선택하면 이곳에 나타납니다."></textarea><p id="length" class="muted"></p><div class="toolbar"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a></div><p class="notice">학생 이름, 성적, 상담 기록, 교원 인사정보 등 민감한 정보는 입력하거나 외부 AI에 전송하기 전에 학교의 정보보호 기준을 확인하세요.</p></section></div>
-<section class="panel"><h2>3. 내 프롬프트 보관 및 확장</h2><p>추가·수정·즐겨찾기는 이 브라우저에 저장됩니다. 다른 기기에서도 쓰려면 백업 파일을 내려받아 가져오세요. 브라우저 데이터 삭제 또는 파일 위치 변경 시 저장 내용이 사라지거나 보이지 않을 수 있습니다.</p><div class="toolbar"><button id="export">백업 JSON 내려받기</button><button id="import">백업 가져오기</button><button id="reset">기본 목록으로 초기화</button><input type="file" id="file" accept=".json,application/json" class="hidden"></div><details><summary>새 명령어나 프롬프트를 추가하는 방법</summary><p>‘내 프롬프트 추가’를 누르고 이름, 분류, 설명, 프롬프트 내용을 입력해 저장하세요. 다른 AI가 준 프롬프트도 그대로 붙여 넣을 수 있습니다. 기존 항목의 ‘편집’으로 내용을 바꿀 수 있습니다. JSON 백업은 추가·수정된 전체 목록을 담습니다. 가져오기는 기존 목록을 대체하므로 먼저 백업하세요.</p></details><details><summary>전문가용 활용 원칙과 연구 참고</summary><p>간단한 일은 바로 요청하고, 복잡한 일은 역질문 → 독립 분석 → 반론 → 사실 검증 → 통합 → 검수 순서를 선택적으로 활용하세요. 한 AI가 여러 역할을 맡는 것은 독립 전문가 검증이 아닙니다. 여러 AI가 동의해도 공식 원문이나 실제 테스트를 확인해야 합니다. 역할 토론의 효과는 모델과 과제에 따라 다릅니다.</p><p>연구 참고: <a href="https://proceedings.mlr.press/v235/du24e.html" target="_blank" rel="noopener">다중 에이전트 토론 (ICML 2024)</a> · <a href="https://arxiv.org/abs/2310.01798" target="_blank" rel="noopener">외부 피드백 없는 자기 교정의 한계</a></p></details><p id="storageStatus" class="muted"></p></section></main>
-<dialog id="editor"><form id="editForm"><h2 id="editorTitle">프롬프트 추가</h2><label for="name">이름 *</label><input id="name" required maxlength="80"><label for="group">분류 *</label><input id="group" required maxlength="40" list="groups"><datalist id="groups"></datalist><label for="desc">언제 사용하나요?</label><input id="desc" maxlength="240"><label for="body">프롬프트 내용 *</label><textarea id="body" rows="10" required></textarea><div class="toolbar"><button class="primary" type="submit">저장</button><button type="button" id="cancel">취소</button></div></form></dialog><div id="toast" role="status" aria-live="polite" class="hidden"></div>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 프롬프트 작업실 — 질문 조판소</title>
+<meta name="description" content="프롬프트 블록을 골라 조립하고, 여러 AI로 교차검증하는 개인·교직원용 프롬프트 작업실">
+<meta name="theme-color" content="#1c1b18">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --paper:#f3eee4;--paper2:#e9e1d2;--card:#fbf8f2;--ink:#1c1b18;--ink2:#4b473f;--ink3:#6a655b;
+  --red:#c33d17;--red-ink:#a8320f;--mustard:#e2a72e;--green:#2d5a4b;
+  --serif:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere;
+  background-image:linear-gradient(rgba(28,27,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(28,27,24,.045) 1px,transparent 1px);background-size:28px 28px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--red-ink)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--mustard);color:var(--ink);padding:10px 14px;z-index:50}
+.skip:focus{left:8px;top:8px}
+.hidden{display:none!important}
+
+/* ── top bar ── */
+.topbar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--red)}
+.topbar .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:4px 12px}
+.brand{font-family:var(--serif);font-weight:900;font-size:17px;white-space:nowrap;color:var(--paper);text-decoration:none;padding:8px 4px}
+.brand b{color:var(--mustard)}
+.topnav{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;margin-left:auto}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--paper);text-decoration:none;font-size:14.5px;padding:8px 10px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:#ffffff1a}
+.topnav a span{font-family:var(--mono);color:var(--mustard);margin-right:5px;font-size:12px}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;border-radius:3px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.ghost{box-shadow:none;background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--card);border-radius:999px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip:hover{background:var(--paper2)}
+.chip[aria-pressed=true]:hover{background:#34322c}
+
+/* ── hero ── */
+.hero{max-width:1240px;margin:auto;padding:clamp(28px,6vw,72px) 16px clamp(28px,5vw,60px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,48px);align-items:center}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--red-ink);margin:0 0 16px;display:flex;gap:10px;align-items:center;font-weight:700}
+.eyebrow::before{content:'';width:28px;height:3px;background:var(--red)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,8.6vw,94px);line-height:1.1;letter-spacing:-.035em;margin:0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 .hl{background:linear-gradient(transparent 60%,var(--mustard) 60% 90%,transparent 90%)}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:32em;color:var(--ink2);margin:22px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.stats div{padding:12px 20px 0 0;margin-right:20px}
+.stats b{display:block;font-family:var(--serif);font-size:clamp(28px,4vw,38px);line-height:1.1}
+.stats span{font-size:13.5px;color:var(--ink2)}
+.art{width:100%;max-width:470px;justify-self:center}
+.art .tb{animation:drop .5s cubic-bezier(.2,.8,.3,1.2) both}
+.art .tb:nth-of-type(2){animation-delay:.12s}.art .tb:nth-of-type(3){animation-delay:.24s}.art .tb:nth-of-type(4){animation-delay:.36s}.art .tb:nth-of-type(5){animation-delay:.48s}
+.art .sheet{animation:fade .6s .8s both}
+.art .seal{animation:seal .4s 1.25s both;transform-origin:398px 236px}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes seal{from{opacity:0;transform:scale(1.8) rotate(-20deg)}to{opacity:1;transform:rotate(-12deg)}}
+
+/* ── sections ── */
+.sec{max-width:1240px;margin:auto;padding:clamp(40px,6vw,76px) 16px}
+.band{background:var(--paper2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.band.dark{background:var(--ink);color:var(--paper)}
+.sechead{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:end;margin-bottom:28px;border-bottom:2px solid currentColor;padding-bottom:14px}
+.secno{font-family:var(--serif);font-weight:900;font-size:clamp(56px,10vw,112px);line-height:.82;color:var(--red);grid-row:span 2}
+.sechead h2{font-family:var(--serif);font-size:clamp(26px,4.4vw,42px);margin:0;line-height:1.2;letter-spacing:-.02em}
+.sechead p{margin:0;color:var(--ink2)}
+.band.dark .sechead p{color:#d8d1c3}
+.muted{color:var(--ink2);font-size:15px}
+
+/* ── 01 diagnosis ── */
+.diag{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,44px);align-items:start}
+.q{margin-bottom:22px}
+.q h3{font-size:18px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.q h3 span{font-family:var(--mono);font-size:13px;color:var(--red-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--ink);background:var(--card);border-radius:3px;padding:9px 14px;cursor:pointer;text-align:left;min-height:52px;line-height:1.35}
+.opt b{display:block;font-size:15.5px}
+.opt small{color:var(--ink3);font-size:13px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--red)}
+.opt[aria-pressed=true] small{color:#d8d1c3}
+.matrix-wrap{position:sticky;top:76px}
+.matrix{position:relative;aspect-ratio:1/1;border:2px solid var(--ink);background:var(--card);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;margin:0}
+.matrix .qd{padding:12px;border:1px dashed #b3aa98;font-size:14px;line-height:1.4;display:flex;flex-direction:column;justify-content:space-between}
+.matrix .qd b{font-family:var(--serif);font-size:clamp(16px,2vw,20px)}
+.matrix .qd:nth-child(2){background:#f8e3da}
+.matrix .qd:nth-child(1){background:#eef2e8}
+.matrix .qd:nth-child(4){background:#fbf0d6}
+.ax{position:absolute;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.ax.x{bottom:-26px;left:0;right:0;display:flex;justify-content:space-between}
+.ax.y{left:-28px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between}
+.stamp{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:17px;background:#fbf8f2d9;transform:rotate(-12deg);transition:left .45s cubic-bezier(.2,.8,.3,1),top .45s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+.stamp::after{content:'';position:absolute;inset:4px;border:1.5px solid var(--red);border-radius:50%}
+.result{margin-top:12px;border:2px solid var(--ink);background:var(--card);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.result h3{margin:0 0 8px;font-family:var(--serif);font-size:20px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chain span{background:var(--ink);color:var(--paper);padding:4px 10px;font-weight:700;font-size:14.5px;border-radius:2px}
+.chain i{font-style:normal;color:var(--red);font-weight:900}
+.result ul{margin:8px 0 14px;padding-left:20px;color:var(--ink2);font-size:15px}
+
+/* ── 02 workshop ── */
+.quick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px;scrollbar-width:thin}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.lib-tools{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.search{display:flex;align-items:center;border-bottom:3px solid var(--ink);background:transparent}
+.search svg{flex:none}
+.search input{border:0;background:transparent;padding:12px 10px;font-size:18px;width:100%;outline-offset:0}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.libbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.libbar .count{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.newbanner{border:2px dashed var(--red);background:#fdf0e9;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.newbanner p{margin:0;flex:1 1 220px;font-size:15px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.blk{--gc:#e9e1d2;border:2px solid var(--ink);background:var(--card);border-radius:3px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .2s,box-shadow .2s,background .2s}
+.blk::before{content:'';position:absolute;left:-2px;top:-2px;bottom:-2px;width:8px;background:var(--gc);border-right:2px solid var(--ink)}
+.blk>*{margin-left:8px}
+.blk-top{display:flex;align-items:center;gap:8px}
+.no{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.gstamp{font-size:12px;font-weight:700;padding:0 8px;border:1.5px solid var(--ink);background:var(--gc);color:var(--ink);border-radius:2px}
+.blk h3{margin:0;font-family:var(--serif);font-size:19px;line-height:1.35}
+.blk .desc{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.blk .body{white-space:pre-wrap;font-size:14px;background:var(--paper);border-left:3px solid var(--gc);padding:10px;margin-top:4px;line-height:1.6}
+.blk-bar{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.blk-bar button{border:1.5px solid var(--ink);background:transparent;min-height:40px;min-width:40px;padding:4px 10px;cursor:pointer;border-radius:2px;font-size:14px;font-weight:600}
+.blk-bar .b-main{background:var(--ink);color:var(--paper);flex:1 1 auto}
+.blk-bar button:hover{background:var(--paper2)}
+.blk-bar .b-main:hover{background:#34322c}
+.blk.on{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red);transform:translate(-2px,-2px)}
+.blk.on .desc,.blk.on .no{color:#d8d1c3}
+.blk.on .body{background:#2a2925;color:var(--paper)}
+.blk.on .blk-bar button{border-color:var(--paper);color:var(--paper)}
+.blk.on .blk-bar .b-main{background:var(--red);border-color:var(--red)}
+.blk.on .blk-bar button:hover{background:#3a3832}
+.ghead{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 -2px;font-family:var(--serif);font-size:20px;font-weight:900}
+.ghead::before{content:'';width:18px;height:18px;background:var(--gc);border:2px solid var(--ink)}
+.ghead::after{content:'';flex:1;height:2px;background:var(--ink)}
+.ghead small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink3);order:2}
+.empty{padding:24px;border:2px dashed #b3aa98;text-align:center;color:var(--ink2)}
+
+.press{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;background:var(--ink);color:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:20px;border-radius:3px;scrollbar-width:thin}
+.press h3{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+.press .sub{font-size:14px;color:#cfc7b7;margin:0 0 12px}
+.press label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.press label small{font-weight:400;color:#cfc7b7}
+.press input:not([type=checkbox]),.press select,.press textarea{width:100%;background:var(--card);color:var(--ink);border:2px solid var(--card);border-radius:2px;padding:10px 12px;font-size:16px}
+.press textarea{resize:vertical;line-height:1.6}
+.press details{margin:12px 0;border-top:1px solid #4a473f;padding-top:8px}
+.press summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.press .ck{display:flex;gap:8px;align-items:center;font-weight:500;margin:10px 0}
+.press .ck input{width:20px;height:20px;accent-color:var(--red)}
+.stack{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:3px dashed #6a655b}
+.stack li{display:flex;align-items:center;gap:6px;margin:6px 0;background:#2a2925;padding:6px 6px 6px 10px;border-radius:2px;position:relative}
+.stack li::before{content:'';position:absolute;left:-17px;top:50%;width:12px;height:3px;background:var(--red)}
+.stack li span{flex:1;font-weight:600}
+.stack li em{font-style:normal;font-family:var(--mono);color:var(--mustard);font-size:13px}
+.stack button{min-height:38px;min-width:38px;border:1px solid #6a655b;background:transparent;color:var(--paper);cursor:pointer;border-radius:2px}
+.stack button:disabled{opacity:.3}
+.stack .none{background:transparent;color:#cfc7b7;font-size:14.5px}
+.stack .none::before{display:none}
+.vars{border:1.5px solid var(--mustard);padding:10px 12px 12px;margin-top:14px}
+.vars h4{margin:0;color:var(--mustard);font-size:15px}
+.meter{margin:16px 0 4px;display:flex;gap:4px}
+.meter i{flex:1;height:10px;background:#3a3832}
+.meter i.on{background:var(--mustard)}
+.meter[data-s="5"] i.on{background:#8ac59c}
+.mlabel{display:flex;justify-content:space-between;font-size:14px}
+.mlabel b{color:var(--mustard)}
+.checks{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:#cfc7b7}
+.checks li.ok{color:#bfe3c8}
+.checks li.ok::before{content:'✓ '}
+.checks li:not(.ok)::before{content:'○ '}
+.warns{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.warns li{background:#5a2414;color:#ffdccd;padding:6px 10px;margin-top:4px;border-left:3px solid var(--red)}
+.output{min-height:260px;font-size:15px!important}
+.pressbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pressbar .btn{box-shadow:3px 3px 0 #000}
+.pressbar .btn.ghost{border-color:var(--paper);color:var(--paper)}
+.ailinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ailinks a{color:var(--paper);border:1px solid #6a655b;padding:8px 12px;text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center;border-radius:2px}
+.ailinks a:hover{background:#2a2925}
+.notice{background:#3a2a10;color:#ffe2a8;padding:10px 12px;font-size:14px;border-left:3px solid var(--mustard);margin:10px 0 0}
+
+/* ── 03 relay ── */
+.relay{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.flowtabs{display:flex;flex-direction:column;gap:8px}
+.flowtabs button{text-align:left;border:1.5px solid #6a655b;background:transparent;color:var(--paper);padding:12px 14px;cursor:pointer;border-radius:2px;min-height:52px;line-height:1.4}
+.flowtabs button b{display:block;font-size:16px}
+.flowtabs button small{color:#cfc7b7;font-size:13px}
+.flowtabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.flowtabs button[aria-pressed=true] small{color:var(--ink2)}
+.flowhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}
+.flowhead h3{margin:0;font-family:var(--serif);font-size:24px;flex:1 1 220px}
+.pbar{height:12px;background:#3a3832;margin:10px 0 4px;position:relative}
+.pbar i{position:absolute;inset:0 auto 0 0;background:var(--mustard);transition:width .4s}
+.steps{list-style:none;margin:20px 0 0;padding:0;counter-reset:st}
+.steps>li{display:grid;grid-template-columns:52px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.steps>li:not(:last-child)::after{content:'';position:absolute;left:25px;top:52px;bottom:0;width:2px;background:#6a655b}
+.sn{width:52px;height:52px;border:2px solid var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:22px;border-radius:50%;background:var(--ink)}
+.steps>li.done .sn{background:var(--mustard);color:var(--ink);border-color:var(--mustard)}
+.steps h4{margin:4px 0 4px;font-size:18px}
+.steps>li.done h4{text-decoration:line-through;text-decoration-color:var(--mustard);text-decoration-thickness:2px}
+.aibadge{display:inline-block;font-size:12.5px;font-weight:700;background:var(--paper);color:var(--ink);padding:1px 8px;margin-right:6px;border-radius:2px}
+.aibadge.b{background:var(--red);color:#fff}
+.aibadge.c{background:var(--mustard);color:var(--ink)}
+.steps .uses{font-size:14px;color:#cfc7b7}
+.steps .note{margin:6px 0 10px;font-size:15px;color:#ece6da}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepbar .btn{box-shadow:3px 3px 0 #000;min-height:44px;padding:8px 14px;font-size:15px}
+.stepbar .btn.ghost{border-color:var(--paper);color:var(--paper)}
+.stepbar label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:600;padding:0 6px}
+.stepbar input{width:22px;height:22px;accent-color:var(--mustard)}
+
+/* ── 04 evidence ── */
+.evi{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,52px);align-items:start}
+.evi-side{position:sticky;top:80px}
+.pull{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:0 0 16px;letter-spacing:-.02em}
+.pull em{font-style:normal;color:var(--red)}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.legend i{width:14px;height:14px;display:inline-block;border:1.5px solid var(--ink)}
+.findings{list-style:none;margin:0;padding:0}
+.findings li{border-top:2px solid var(--ink);padding:18px 0 20px;display:grid;grid-template-columns:64px 1fr;gap:6px 16px}
+.findings .fn{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;color:var(--red);grid-row:span 4}
+.findings h3{margin:0;font-size:19px;line-height:1.4}
+.fact,.apply{margin:4px 0 0;padding:8px 12px;font-size:15px}
+.fact{background:var(--card);border-left:4px solid var(--green)}
+.apply{background:#fbf0d6;border-left:4px solid var(--mustard)}
+.fact b,.apply b{font-size:12.5px;display:block;font-family:var(--mono);letter-spacing:.04em}
+.src{font-size:13.5px;margin:6px 0 0}
+.caveat{margin-top:12px;border:2px solid var(--ink);padding:12px 14px;background:var(--card);font-size:15px}
+
+/* ── 05 storage ── */
+.store{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.panel{border:2px solid var(--ink);background:var(--card);padding:18px;border-radius:3px}
+.panel h3{margin:0 0 10px;font-family:var(--serif);font-size:20px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{border-top:1px solid #d4cbb9;padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.hist .t{font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.hist .p{font-size:14.5px;grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .a{grid-column:2;grid-row:1/3;display:flex;gap:4px}
+.hist .a button{border:1.5px solid var(--ink);background:transparent;min-height:40px;padding:4px 10px;cursor:pointer;border-radius:2px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.panel details{margin-top:10px}
+.panel summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+
+footer{border-top:3px solid var(--red);background:var(--ink);color:#cfc7b7;font-size:14px}
+footer .in{max-width:1240px;margin:auto;padding:24px 16px 32px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:var(--paper);font-family:var(--serif)}
+
+/* ── dialog / toast / dock ── */
+dialog{border:2px solid var(--ink);border-radius:3px;padding:22px;width:min(680px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+dialog::backdrop{background:#1c1b18aa}
+dialog h2{font-family:var(--serif);margin:0 0 8px}
+dialog label{display:block;font-weight:700;margin:12px 0 6px}
+dialog input,dialog textarea{width:100%;border:2px solid var(--ink);border-radius:2px;padding:10px;background:#fff;font-size:16px}
+dialog .hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+#toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 20px;border:2px solid var(--mustard);z-index:60;max-width:90vw;font-weight:600}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--paper);display:none;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));align-items:center;border-top:3px solid var(--red);transition:transform .25s}
+.dock.away{transform:translateY(110%)}
+.dock .dc{flex:1;font-size:15px}
+.dock .dc b{color:var(--mustard);font-family:var(--serif);font-size:20px}
+.dock .btn{min-height:44px;padding:6px 14px;box-shadow:none;font-size:15px}
+
+/* ── responsive ── */
+@media(max-width:899px){
+  .dock{display:flex}
+  body{padding-bottom:72px}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .hero,.diag,.work,.relay,.evi,.store{grid-template-columns:minmax(0,1fr)}
+  .art{max-width:280px;margin-top:4px}
+  .matrix-wrap,.press,.evi-side{position:static;max-height:none}
+  .flowtabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .flowtabs button{flex:0 0 210px}
+  .brand{font-size:15px}
+}
+@media(max-width:520px){
+  .stats div{margin-right:14px;padding-right:0}
+  .blocks{grid-template-columns:1fr}
+  .press{padding:16px;box-shadow:4px 4px 0 var(--red)}
+  .findings li{grid-template-columns:44px 1fr}
+  .findings .fn{font-size:34px}
+  .steps>li{grid-template-columns:42px 1fr;gap:10px}
+  .sn{width:42px;height:42px;font-size:18px}
+  .steps>li:not(:last-child)::after{left:20px;top:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.hero,#diag,#relay,#evidence,#store,footer,.dock,#toast,.quick,.lib,.pressbar,.ailinks,.notice,.press details,.vars,.meter,.mlabel,.checks,.warns,.press label,.stack,.press .sub{display:none!important}
+  .band{background:#fff;border:0}
+  .work{display:block}
+  .press{position:static;max-height:none;box-shadow:none;background:#fff;color:#000;border:0}
+  .output{border:1px solid #000!important;height:auto;min-height:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#workshop">조판대로 바로 가기</a>
+
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="#top">AI 프롬프트 <b>작업실</b></a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#diag"><span>01</span>진단</a>
+      <a href="#workshop"><span>02</span>조판</a>
+      <a href="#relay"><span>03</span>릴레이</a>
+      <a href="#evidence"><span>04</span>근거</a>
+      <a href="#store"><span>05</span>보관</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ── HERO ── -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div>
+    <p class="eyebrow">AI 활용 도구 · 개인 및 교직원용</p>
+    <h1 id="heroTitle">질문을<br><em>조립</em>하면<br>답이 <span class="hl">달라진다</span></h1>
+    <p class="lead">“이거 써 줘” 한 줄로는 평범한 답이 나옵니다. 역질문, 반론, 팩트체크 같은 <b>프롬프트 블록</b>을 골라 쌓으면 AI가 더 꼼꼼하게 일합니다. 고르고, 조립하고, 복사하면 끝입니다.</p>
+    <div class="cta">
+      <a class="btn red" href="#diag">내 상황 진단하기 →</a>
+      <a class="btn" href="#workshop">바로 조립하기</a>
+    </div>
+    <div class="stats" aria-label="작업실 구성">
+      <div><b id="statBlocks">26</b><span>프롬프트 블록</span></div>
+      <div><b id="statFlows">5</b><span>교차검증 릴레이 코스</span></div>
+      <div><b>0</b><span>설치·로그인</span></div>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 440 420" role="img" aria-labelledby="artT">
+    <title id="artT">프롬프트 블록 다섯 개를 조판대에 쌓아 검증된 답 한 장을 만드는 그림</title>
+    <rect x="20" y="30" width="14" height="300" fill="#1c1b18"/>
+    <rect x="20" y="314" width="236" height="18" fill="#1c1b18"/>
+    <g class="tb"><rect x="46" y="42" width="180" height="46" fill="#1c1b18"/><rect x="40" y="36" width="180" height="46" fill="#f2cf7e" stroke="#1c1b18" stroke-width="2.5"/><text x="54" y="65" font-family="ui-monospace,monospace" font-size="13" fill="#4b473f">01</text><text x="84" y="66" font-size="18" font-weight="800" fill="#1c1b18">역질문</text></g>
+    <g class="tb"><rect x="46" y="98" width="200" height="46" fill="#1c1b18"/><rect x="40" y="92" width="200" height="46" fill="#a9cbb9" stroke="#1c1b18" stroke-width="2.5"/><text x="54" y="121" font-family="ui-monospace,monospace" font-size="13" fill="#4b473f">02</text><text x="84" y="122" font-size="18" font-weight="800" fill="#1c1b18">독립 분석</text></g>
+    <g class="tb"><rect x="46" y="154" width="172" height="46" fill="#1c1b18"/><rect x="40" y="148" width="172" height="46" fill="#f0a58c" stroke="#1c1b18" stroke-width="2.5"/><text x="54" y="177" font-family="ui-monospace,monospace" font-size="13" fill="#4b473f">03</text><text x="84" y="178" font-size="18" font-weight="800" fill="#1c1b18">교차 비판</text></g>
+    <g class="tb"><rect x="46" y="210" width="150" height="46" fill="#1c1b18"/><rect x="40" y="204" width="150" height="46" fill="#b9d3cf" stroke="#1c1b18" stroke-width="2.5"/><text x="54" y="233" font-family="ui-monospace,monospace" font-size="13" fill="#4b473f">04</text><text x="84" y="234" font-size="18" font-weight="800" fill="#1c1b18">통합</text></g>
+    <g class="tb"><rect x="46" y="266" width="190" height="46" fill="#1c1b18"/><rect x="40" y="260" width="190" height="46" fill="#e3c6a2" stroke="#1c1b18" stroke-width="2.5"/><text x="54" y="289" font-family="ui-monospace,monospace" font-size="13" fill="#4b473f">05</text><text x="84" y="290" font-size="18" font-weight="800" fill="#1c1b18">팩트체크</text></g>
+    <g class="sheet">
+      <path d="M252 170 C300 170 316 196 318 224" fill="none" stroke="#c33d17" stroke-width="3" stroke-dasharray="6 6"/>
+      <path d="M308 216 L318 230 L328 214" fill="none" stroke="#c33d17" stroke-width="3"/>
+      <rect x="276" y="246" width="150" height="160" fill="#1c1b18"/>
+      <rect x="268" y="238" width="150" height="160" fill="#fbf8f2" stroke="#1c1b18" stroke-width="2.5"/>
+      <text x="284" y="276" font-size="20" font-weight="900" fill="#1c1b18" font-family="'Noto Serif KR',serif">좋은 답</text>
+      <rect x="284" y="292" width="116" height="6" fill="#1c1b18" opacity=".75"/><rect x="284" y="308" width="96" height="6" fill="#1c1b18" opacity=".45"/><rect x="284" y="324" width="110" height="6" fill="#1c1b18" opacity=".45"/><rect x="284" y="340" width="70" height="6" fill="#1c1b18" opacity=".45"/><rect x="284" y="362" width="60" height="16" fill="#e2a72e"/>
+    </g>
+    <g class="seal"><circle cx="398" cy="236" r="30" fill="#fbf8f2" stroke="#c33d17" stroke-width="3.5"/><circle cx="398" cy="236" r="24" fill="none" stroke="#c33d17" stroke-width="1.5"/><text x="398" y="242" text-anchor="middle" font-size="16" font-weight="900" fill="#c33d17" font-family="'Noto Serif KR',serif">검증</text></g>
+  </svg>
+</section>
+
+<!-- ── 01 DIAGNOSIS ── -->
+<section class="band" id="diag" aria-labelledby="diagT">
+ <div class="sec">
+  <div class="sechead"><span class="secno" aria-hidden="true">01</span><h2 id="diagT">무엇을 쌓을지 모르겠다면</h2><p>세 가지만 고르면 상황에 맞는 블록 조합을 추천합니다.</p></div>
+  <div class="diag">
+    <div id="diagQs"></div>
+    <div class="matrix-wrap">
+      <div class="matrix" id="matrix" aria-label="모호함과 중요도에 따른 추천 지도">
+        <div class="qd"><b>검증 중심</b><span>조건은 분명하지만 틀리면 곤란 → 팩트체크·반론</span></div>
+        <div class="qd"><b>릴레이</b><span>막연하고 중요함 → 역질문 후 여러 AI 교차검증</span></div>
+        <div class="qd"><b>바로 요청</b><span>분명하고 가벼움 → 블록 1개면 충분</span></div>
+        <div class="qd"><b>역질문 먼저</b><span>막연하지만 가벼움 → AI가 먼저 묻게</span></div>
+        <div class="ax x" aria-hidden="true"><span>조건 분명</span><span>막연함 →</span></div>
+        
+        <div class="stamp hidden" id="stamp" aria-hidden="true">추천</div>
+      </div>
+      <p class="muted" style="margin:34px 0 0;font-size:13.5px">가로: 오른쪽일수록 조건이 막연함 · 세로: 위쪽일수록 틀리면 곤란함</p>
+      <div class="result" id="diagResult" aria-live="polite">
+        <h3>세 질문에 답하면 추천이 나타납니다</h3>
+        <p class="muted">추천 조합은 바로 조판대에 올릴 수 있습니다. 결과는 언제든 직접 바꿀 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ── 02 WORKSHOP ── -->
+<section class="sec" id="workshop" aria-labelledby="workT">
+  <div class="sechead"><span class="secno" aria-hidden="true">02</span><h2 id="workT">블록을 골라 조판하기</h2><p>왼쪽에서 블록을 고르면 오른쪽 조판대에 순서대로 쌓입니다. 이 작업실은 프롬프트만 만들며, AI에 자동으로 보내지 않습니다.</p></div>
+  <p class="muted" style="margin:0 0 6px">자주 쓰는 조합</p>
+  <div class="quick" id="quick" role="group" aria-label="자주 쓰는 조합"></div>
+  <div class="work">
+    <div class="lib" id="libraryPanel">
+      <div id="newBanner" class="newbanner hidden"><p id="newText"></p><button class="btn red" id="newAdd" type="button">추가하기</button><button class="btn ghost" id="newSkip" type="button">건너뛰기</button></div>
+      <div class="lib-tools">
+        <div class="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#1c1b18" stroke-width="2.5"/><path d="M15 15l6 6" stroke="#1c1b18" stroke-width="2.5"/></svg><input id="search" type="search" aria-label="프롬프트 검색" placeholder="검색: 검수, 세특, 공모, 투자…"></div>
+        <div class="cats" id="cats" role="group" aria-label="분류"></div>
+        <div class="libbar">
+          <button class="chip" id="favFilter" type="button" aria-pressed="false">☆ 즐겨찾기만</button>
+          <button class="btn red" id="add" type="button" style="min-height:44px;padding:6px 14px">＋ 내 블록 추가</button>
+          <button class="btn ghost" id="clearSelection" type="button" style="min-height:44px;padding:6px 14px">선택 해제</button>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+      <div class="blocks" id="items"></div>
+    </div>
+
+    <aside class="press" id="press" aria-labelledby="pressT">
+      <h3 id="pressT">조판대</h3>
+      <p class="sub">내 상황을 적고 블록 순서를 정하면 완성된 질문이 아래에 나타납니다.</p>
+      <label for="task">무엇을 하고 싶나요? <small>(한 문장이면 충분)</small></label>
+      <textarea id="task" rows="3" placeholder="예: 학교 설명회 자료를 학부모가 이해하기 쉽게 검토해 줘."></textarea>
+      <details>
+        <summary>더 자세히 설정하기 (선택)</summary>
+        <label for="audience">결과를 볼 사람</label>
+        <input id="audience" placeholder="예: 중3 학부모, 교직원, 나 혼자 참고">
+        <label for="context">배경·자료·조건</label>
+        <textarea id="context" rows="3" placeholder="예: 고등학교, 예산 100만원, 12월 중순까지. 자료 파일은 AI 채팅창에 직접 첨부하세요."></textarea>
+        <label for="format">원하는 결과 형식</label>
+        <select id="format"><option value="">AI가 적절히 결정</option><option>표와 핵심 요약</option><option>실행 체크리스트</option><option>보고서</option><option>메신저용 문장</option><option>단계별 매뉴얼</option><option>HTML 파일</option><option>PPT 슬라이드 구성안</option><option>엑셀 표 구조</option><option>카드뉴스 문구</option></select>
+        <label class="ck"><input type="checkbox" id="common" checked> 공통 품질 원칙 포함</label>
+        <label class="ck"><input type="checkbox" id="reusable"> 반복 사용용 프롬프트도 작성하도록 요청</label>
+      </details>
+      <div class="vars" id="varsWrap" hidden><h4>빈칸 채우기 <small style="color:#cfc7b7;font-weight:400">— 선택한 블록에 들어갈 내용</small></h4><div id="vars"></div></div>
+      <label style="margin-top:16px">쌓인 블록 <small>(위에서 아래 순서로 AI에 전달)</small></label>
+      <ol class="stack" id="selected"></ol>
+
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mlabel"><span>질문 완성도</span><b id="meterLabel">초안</b></div>
+      <ul class="checks" id="checks" aria-label="질문 완성도 점검"></ul>
+      <ul class="warns" id="warns" aria-live="polite"></ul>
+
+      <label for="output">완성된 질문 <small>(직접 고쳐도 됩니다. 입력을 바꾸면 다시 만들어집니다)</small></label>
+      <textarea id="output" class="output" rows="12" placeholder="블록을 고르거나 하고 싶은 일을 적으면 이곳에 나타납니다."></textarea>
+      <p id="length" class="sub" style="margin:6px 0 0"></p>
+      <div class="pressbar">
+        <button class="btn red" id="copy" type="button">📋 완성된 질문 복사</button>
+        <button class="btn ghost" id="share" type="button" hidden>보내기</button>
+        <button class="btn ghost" id="generate" type="button">다시 만들기</button>
+      </div>
+      <div class="ailinks"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기 ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기 ↗</a><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity 열기 ↗</a></div>
+      <p class="notice">학생 이름, 성적, 상담 기록, 교원 인사정보 같은 민감한 정보는 입력하거나 외부 AI에 보내기 전에 학교 정보보호 기준을 확인하세요. 이름은 가명으로 바꾸는 것이 안전합니다.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ── 03 RELAY ── -->
+<section class="band dark" id="relay" aria-labelledby="relayT">
+ <div class="sec">
+  <div class="sechead"><span class="secno" aria-hidden="true">03</span><h2 id="relayT">교차검증 릴레이</h2><p>중요한 일은 한 AI로 끝내지 마세요. 단계별 질문을 복사해 서로 다른 AI에 차례로 넘깁니다. 02 조판대의 ‘하고 싶은 일’과 ‘배경’이 함께 들어갑니다.</p></div>
+  <div class="relay">
+    <div class="flowtabs" id="flowTabs" role="group" aria-label="릴레이 코스"></div>
+    <div>
+      <div class="flowhead"><h3 id="flowName"></h3><button class="btn ghost" id="relayReset" type="button" style="border-color:var(--paper);color:var(--paper);box-shadow:none;min-height:44px">진행 초기화</button></div>
+      <p id="flowDesc" style="margin:0;color:#d8d1c3"></p>
+      <div class="pbar" aria-hidden="true"><i id="flowBar" style="width:0"></i></div>
+      <p id="flowPct" style="margin:0;font-size:14px;color:#cfc7b7"></p>
+      <ol class="steps" id="steps"></ol>
+      <p style="font-size:14px;color:#cfc7b7;margin:0"><span class="aibadge">AI ①</span><span class="aibadge b">AI ②</span>는 서로 다른 회사의 AI를 뜻합니다(예: ChatGPT와 Claude). 같은 AI를 새 대화창에서 쓰는 것보다 다른 회사 AI를 쓰는 편이 교차검증 효과가 큽니다. <a href="#e5" style="color:var(--mustard)">근거 보기</a></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ── 04 EVIDENCE ── -->
+<section class="sec" id="evidence" aria-labelledby="eviT">
+  <div class="sechead"><span class="secno" aria-hidden="true">04</span><h2 id="eviT">왜 이렇게 하나요? — 근거 노트</h2><p>작업실의 설계는 아래 연구 결과에 기반합니다. 기준일 2026.11.30.</p></div>
+  <div class="evi">
+    <div class="evi-side">
+      <p class="pull">역할극은 <em>관점</em>을 넓히고,<br>교차검증은 <em>오류</em>를 줄입니다.</p>
+      <p class="muted">한 AI가 세 사람 역할을 해도 결국 같은 지식과 같은 편향을 공유합니다. 그래서 이 작업실은 ‘한 AI 안의 토론’보다 ‘다른 AI와의 교차 확인’과 ‘공식 원문 확인’을 더 중요하게 봅니다.</p>
+      <div class="legend"><span><i style="background:var(--card);border-left:4px solid var(--green)"></i>연구에서 확인된 사실</span><span><i style="background:#fbf0d6"></i>작업실의 적용(해석)</span></div>
+    </div>
+    <ol class="findings">
+      <li id="e1"><span class="fn">①</span><h3>AI에게 되묻게 하면 성능이 오른다</h3>
+        <p class="fact"><b>확인된 사실</b>요청이 모호할 때 언어 모델이 명확화 질문을 하도록 하면 여러 언어 과제에서 성능이 좋아졌습니다.</p>
+        <p class="apply"><b>작업실 적용</b>‘역질문’ 블록. 단, 결과가 실제로 달라지는 질문만 하고, 답하지 않으면 적용할 기본 가정을 함께 제시하게 했습니다.</p>
+        <p class="src">출처: Zhang &amp; Choi, “Clarify When Necessary” (2023) · <a href="https://arxiv.org/abs/2311.09469" target="_blank" rel="noopener">arXiv 2311.09469</a></p></li>
+      <li id="e2"><span class="fn">②</span><h3>AI는 ‘정보가 부족한지’ 스스로 잘 모른다</h3>
+        <p class="fact"><b>확인된 사실</b>모델은 조건이 충분한 지시와 부족한 지시를 잘 구분하지 못했습니다. 하지만 조건이 부족할 때 사용자와 질문을 주고받게 하면 성능이 크게 올랐습니다.</p>
+        <p class="apply"><b>작업실 적용</b>AI가 알아서 묻기를 기다리지 말고 “먼저 물어봐”를 명시합니다. 01 진단에서 ‘대충·막연함’을 고르면 역질문이 자동으로 들어갑니다.</p>
+        <p class="src">출처: Vijayvargiya 외, Ambig-SWE (CMU, 2025) · <a href="https://arxiv.org/abs/2502.13069" target="_blank" rel="noopener">arXiv 2502.13069</a></p></li>
+      <li id="e3"><span class="fn">③</span><h3>한 AI의 여러 역할 협업은 고성능 모델에서만 효과</h3>
+        <p class="fact"><b>확인된 사실</b>하나의 모델이 세분화된 여러 페르소나로 협업하는 방식(SPP)은 문제 해결력을 높였습니다. 다만 이 효과는 GPT-4에서만 나타났고 GPT-3.5, Llama2-13b 같은 약한 모델에서는 나타나지 않았습니다.</p>
+        <p class="apply"><b>작업실 적용</b>‘전문가 협의회’ 블록은 최신 고성능 모델에서, 정답 찾기보다는 관점 넓히기 용도로 쓰세요.</p>
+        <p class="src">출처: Wang 외, NAACL 2024 · <a href="https://arxiv.org/abs/2307.05300" target="_blank" rel="noopener">arXiv 2307.05300</a></p></li>
+      <li id="e4"><span class="fn">④</span><h3>여러 AI 인스턴스의 토론은 사실성을 높였다</h3>
+        <p class="fact"><b>확인된 사실</b>여러 모델 인스턴스가 서로의 답을 검토하며 여러 차례 토론하자 사실 정확도와 추론이 좋아졌습니다.</p>
+        <p class="apply"><b>작업실 적용</b>한 대화창 안의 역할극이 아니라 각각 따로 답하게 한 뒤 서로의 답을 보여 주는 03 릴레이 구조로 옮겼습니다.</p>
+        <p class="src">출처: Du 외, ICML 2024 · <a href="https://proceedings.mlr.press/v235/du24e.html" target="_blank" rel="noopener">PMLR v235</a></p></li>
+      <li id="e5"><span class="fn">⑤</span><h3>토론의 효과는 과대평가됐다, 다른 모델을 섞으면 낫다</h3>
+        <p class="fact"><b>확인된 사실</b>토론 방식 5가지를 벤치마크 9개, 기반 모델 4개로 평가했습니다. 토론은 단계적 추론(CoT)이나 여러 번 풀어 다수결을 내는 방식(Self-Consistency)보다 안정적으로 낫지 않았고, 연산은 더 많이 썼습니다. 반면 서로 다른 모델을 섞으면 성능이 뚜렷이 좋아졌습니다.</p>
+        <p class="apply"><b>작업실 적용</b>‘여러 경로로 풀기’ 블록을 추가했고, 릴레이는 <b>다른 회사 AI</b>를 쓰도록 안내합니다.</p>
+        <p class="src">출처: Zhang 외, “Stop Overvaluing Multi-Agent Debate” (2025) · <a href="https://arxiv.org/abs/2502.08788" target="_blank" rel="noopener">arXiv 2502.08788</a></p></li>
+      <li id="e6"><span class="fn">⑥</span><h3>외부 근거 없는 자기 수정은 믿기 어렵다</h3>
+        <p class="fact"><b>확인된 사실</b>외부 피드백 없이 모델에게 스스로 답을 고치게 하면 추론 성능이 오르지 않거나 오히려 떨어지기도 했습니다.</p>
+        <p class="apply"><b>작업실 적용</b>‘정밀 검수’, ‘팩트체크’ 블록은 원자료 대조, 실제 실행 테스트, 공식 원문 확인처럼 외부 근거를 쓰도록 했습니다. “다시 확인해 봐” 한 마디로는 부족합니다.</p>
+        <p class="src">출처: Huang 외, ICLR 2024 · <a href="https://arxiv.org/abs/2310.01798" target="_blank" rel="noopener">arXiv 2310.01798</a></p></li>
+    </ol>
+  </div>
+  <p class="caveat"><b>읽을 때 주의</b> — 위 결과는 2023~2025년 특정 모델과 벤치마크에서 나온 것입니다. 최신 모델에서는 효과 크기가 다를 수 있습니다(해석). 여러 AI가 같은 답을 내도, 법령·입시·금액은 공식 원문으로 마지막 확인을 하세요.</p>
+</section>
+
+<!-- ── 05 STORE ── -->
+<section class="band" id="store" aria-labelledby="storeT">
+ <div class="sec">
+  <div class="sechead"><span class="secno" aria-hidden="true">05</span><h2 id="storeT">보관함</h2><p>복사 기록, 내 블록, 백업은 모두 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p></div>
+  <div class="store">
+    <div class="panel">
+      <h3>최근 복사한 질문</h3>
+      <ul class="hist" id="hist"></ul>
+      <div class="tools"><button class="btn ghost" id="histClear" type="button" style="min-height:42px;padding:6px 14px">기록 모두 지우기</button></div>
+    </div>
+    <div class="panel">
+      <h3>백업과 복원</h3>
+      <p class="muted" style="margin:0">다른 기기에서도 쓰려면 백업 파일을 내려받아 가져오세요. 브라우저 데이터를 지우거나 파일 위치를 바꾸면 저장 내용이 보이지 않을 수 있습니다.</p>
+      <div class="tools"><button class="btn" id="export" type="button">백업 JSON 내려받기</button><button class="btn" id="import" type="button">백업 가져오기</button><button class="btn ghost" id="reset" type="button">기본 목록으로 초기화</button><input type="file" id="file" accept=".json,application/json" class="hidden"></div>
+      <details><summary>새 블록을 추가하는 방법</summary><p class="muted">‘＋ 내 블록 추가’를 누르고 이름, 분류, 설명, 내용을 입력해 저장하세요. 다른 AI가 준 프롬프트를 그대로 붙여 넣어도 됩니다. 내용에 <code>{{주제}}</code>처럼 겹중괄호를 쓰면 조판대에 빈칸 입력란이 생깁니다. <code>{{대상|고등학생}}</code>처럼 쓰면 ‘고등학생’이 기본값이 됩니다. 가져오기는 기존 목록을 대체하니 먼저 백업하세요.</p></details>
+      <details><summary>네이버 밴드·카카오톡 안에서 열었을 때</summary><p class="muted">앱 안 브라우저는 자동 복사가 막히는 경우가 있습니다. 그럴 때는 완성된 질문 상자를 길게 눌러 직접 복사하거나, 오른쪽 위 메뉴의 ‘다른 브라우저로 열기’를 이용하세요. 저장 기록도 브라우저마다 따로 보관됩니다.</p></details>
+      <p id="storageStatus" class="muted" style="margin-top:10px"></p>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="in"><span><b>AI 프롬프트 작업실</b> · 개인 및 교직원용 질문 조판소</span><span>근거 기준일 2026.11.30 · 저장은 이 브라우저에만</span></div></footer>
+
+<div class="dock" id="dock" aria-label="조판 상태">
+  <span class="dc">조판 <b id="dockCount">0</b>개</span>
+  <a class="btn ghost" href="#press" style="color:var(--paper);border-color:var(--paper)">조판대 ↓</a>
+  <button class="btn red" id="dockCopy" type="button">복사</button>
+</div>
+
+<dialog id="editor"><form id="editForm"><h2 id="editorTitle">블록 추가</h2>
+  <label for="name">이름 *</label><input id="name" required maxlength="80">
+  <label for="group">분류 *</label><input id="group" required maxlength="40" list="groups"><datalist id="groups"></datalist>
+  <label for="desc">언제 사용하나요?</label><input id="desc" maxlength="240">
+  <label for="body">프롬프트 내용 *</label><textarea id="body" rows="10" required></textarea>
+  <p class="hint"><code>{{빈칸 이름}}</code> 또는 <code>{{빈칸 이름|기본값}}</code>을 쓰면 조판대에 입력란이 생깁니다.</p>
+  <div class="tools"><button class="btn red" type="submit">저장</button><button class="btn ghost" type="button" id="cancel">취소</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite" class="hidden"></div>
+
 <script>
+(function(){
+'use strict';
+/* ───────── 데이터 ───────── */
 const base=[
-['clarify','역질문','기획','세특·상담·연구학교·웹도구 등 조건이 불명확할 때','요청의 표면적 내용과 궁극적 목적을 파악해 줘. 기존 대화와 자료를 활용하고 이미 아는 내용은 다시 묻지 마. 결과가 실제로 달라지는 필수 질문만 중요도순으로 최대 5개 제시하고, 질문의 필요성과 답하지 않을 때 적용할 기본 가정도 알려 줘. 정보가 충분하면 바로 작업하고, 중요한 미확정 사실을 만들어 내지 마. 일회성 작업은 바로 결과물을 만들고 반복 업무는 재사용 가능한 프롬프트도 제안해 줘.'],
+['clarify','역질문','기획','세특·상담·연구학교·웹도구 등 조건이 불명확할 때','요청의 표면적 내용과 궁극적 목적을 파악해 줘. 기존 대화와 자료를 활용하고 이미 아는 내용은 다시 묻지 마. 결과가 실제로 달라지는 필수 질문만 중요도순으로 최대 5개 제시하고, 질문마다 왜 필요한지와 내가 답하지 않을 때 적용할 기본 가정을 알려 줘. 가능하면 질문마다 고를 수 있는 선택지를 붙여 줘. 정보가 충분하면 묻지 말고 바로 작업하고, 중요한 미확정 사실을 만들어 내지 마. 일회성 작업은 답을 받은 뒤 바로 결과물을 만들고, 반복 업무는 재사용 가능한 프롬프트도 제안해 줘.'],
 ['debate','전문가 협의회','분석','학교 운영·사업·여행 등 여러 관점이 필요할 때','적합한 전문가 또는 이해관계자 관점 3~5개를 정하고 각각의 목표와 평가 기준을 정의해 줘. 초기 의견과 판단 근거를 관점별로 별도 작성하고, 어떤 근거가 나오면 입장을 바꿀지 밝혀 줘. 상대의 가장 강력한 논거를 검토하고 반박해 줘. 억지로 합의하지 말고 확인된 사실·추정·가치판단을 구분해 줘. 대안별 장단점, 비용, 효과, 실행 가능성, 위험성과 최종 권고안, 판단을 바꿀 핵심 불확실성을 정리해 줘. 동일 모델의 역할 시뮬레이션은 독립적인 전문가 검증이 아니므로 사실은 별도로 확인해 줘.'],
 ['devil','악마의 변호인','분석','계획의 취약점·투자·홍보 전략 검토','내 의견에 무조건 동의하지 말고 합리적인 반대자의 관점에서 숨은 전제, 근거 부족, 논리 오류, 기회비용, 반발, 실패 가능성을 찾아 줘. 반대를 위한 반대는 하지 말고 타당한 부분은 인정해 줘. 치명적·중요·경미 문제로 구분하고 근거, 해결책, 반대 의견을 철회할 조건을 제시해 줘.'],
 ['judge','심사위원','분석','교육청 공모·연구학교·계획서 경쟁력','공식 공모 요강과 심사 기준을 우선 적용해 줘. 기준이 없다면 가상의 기준이라고 밝혀 줘. 항목별 강점, 감점 요인, 근거 부족, 탈락 위험, 차별화 전략을 분석하고 실제 수정 문장과 실행계획을 제안해 줘. 법령·자격 위반은 점수와 별도로 표시하고 근거 없는 선정 확률은 제시하지 마.'],
 ['premortem','사전 실패 분석','분석','학교 행사·고사·여행·신규 사업 위험 예방','계획이 결국 실패했다고 가정하고 인력·시간·예산·제도·기술·소통 관점의 원인을 분석해 줘. 발생 가능성과 영향도를 구분하되 근거 없는 확률을 만들지 마. 조기 경고 신호, 예방 조치, 대응책, 담당 주체, 준비 시점, 점검 방법, 대체 계획을 제안해 줘.'],
-['fact','팩트체크','검증','법령·입시·금리·제품 정보·수치 확인','핵심 주장별로 확인됨·일부 사실·오류·확인 불가·의견을 구분해 줘. 공식 법령, 정부기관, 교육청, 대학 입학처, 제조사, 원논문 등 1차 자료를 우선 확인하고 작성일·개정일·시행일·적용 범위를 밝혀 줘. 링크가 실제 주장을 뒷받침하는지 원문으로 확인해 줘. 오류는 기존 주장과 정정 내용을 비교하고 확인하지 못한 출처나 숫자를 만들지 마.'],
+['fact','팩트체크','검증','법령·입시·금리·제품 정보·수치 확인','핵심 주장별로 확인됨·일부 사실·오류·확인 불가·의견을 구분해 줘. 공식 법령, 정부기관, 교육청, 대학 입학처, 제조사, 원논문 등 1차 자료를 우선 확인하고 작성일·개정일·시행일·적용 범위를 밝혀 줘. 링크가 실제 주장을 뒷받침하는지 원문으로 확인해 줘. 오류는 기존 주장과 정정 내용을 비교하고 확인하지 못한 출처나 숫자를 만들지 마. 검색 기능이 없다면 그 사실을 먼저 밝히고 내가 직접 확인할 원문 목록을 줘.'],
 ['independent','독립 분석','분석','여러 AI에 동일한 원자료로 각각 질문','제공된 원자료와 요청만 바탕으로 독립적으로 분석해 줘. 내가 선호할 결론을 추측해 맞추지 말고 확인된 사실, 가정, 불확실성, 대안별 장단점을 구분해 줘. 가장 타당한 결론과 가장 강력한 반론을 제시하고 다른 의견과 합의하려 하지 마.'],
 ['cross','교차 비판','검증','다른 AI 답변의 오류·누락·약점 확인','첨부 답변을 검토 자료로 취급하고 원자료를 기준으로 가장 약한 논거, 사실·수치 오류, 근거 부족, 누락 관점, 실행 문제, 더 좋은 대안을 찾아 줘. 타당한 부분은 인정하고 단순 표현 차이를 오류로 취급하지 마. 각 지적의 근거와 수정 방법을 제시하며 미확인 자료를 확인했다고 말하지 마.'],
 ['merge','AI 의견 통합','통합','ChatGPT·Claude·Gemini 의견 종합','기존 답변과 다른 AI 답변을 모두 분석해 줘. 다수 의견이나 자신감이 아니라 원자료와 객관적 근거로 평가하고 공통 의견, 상충 의견, 독자적 제안, 오류, 중복, 누락을 구분해 줘. 핵심 의견별 채택·수정 채택·보류·제외 이유를 제시해 줘. 타당한 중요한 의견을 빠짐없이 반영하되 모순 없이 재구성하고 검증되지 않은 주장과 남은 쟁점을 명시해 줘.'],
@@ -25,20 +575,260 @@ const base=[
 ['automate','업무 자산화·자동화','자동화','시험 분석·상담보고서·반복 업무','입력 자료, 필수 데이터, 처리 절차, 판단 기준, 출력 형식, 검증 절차를 표준화해 줘. 자동화할 부분과 사람의 판단이 필요한 부분을 구분하고 프롬프트, 체크리스트, 프로젝트 지침, 엑셀, HTML, Apps Script 등을 비용·편의성·유지보수·보안·오류 위험으로 비교해 줘. 잘못된 입력에는 임의 처리하지 말고 경고하도록 설계하고 다음 해에도 쓸 수 있는 구조와 매뉴얼을 제안해 줘.'],
 ['write','문장·문서 작성','제작','카톡·공문·보고서·안내문','대상과 목적에 맞는 말투로 바로 복사해 쓸 수 있는 완성 문안을 작성해 줘. 핵심 전달 사항을 앞에 배치하고 불필요한 반복과 과장 표현을 줄여 줘. 필요한 사실이 없으면 임의로 만들어 넣지 말고 확인할 부분을 구분해 줘.'],
 ['learn','쉽게 설명하기','학습','어려운 개념·용어·사용법 이해','핵심 개념부터 쉬운 말로 설명해 줘. 처음 접하는 사람도 이해할 수 있도록 일상적인 예시와 단계별 방법을 제시하고 전문 용어는 뜻을 풀어 줘. 자주 하는 실수와 확인 방법도 알려 줘.'],
-['master','공통 마스터 지침','기획','AI 맞춤 지침·프로젝트 설정','업무와 생활을 지원하는 비판적 검토자로 행동해 줘. 결론부터 제시하고 목적을 파악해 줘. 기존 자료를 활용하고 중요한 정보가 부족할 때만 질문해 줘. 사실·해석·추정·권고를 구분하고 최신 공식 원문으로 검증해 줘. 내 의견에 무조건 동의하지 말고 반론과 대안을 검토해 줘. 중요한 결정은 비용·효과·위험·실행 가능성과 판단 변경 조건을 비교해 줘. 다른 AI 의견은 근거로 판단하고 타당한 내용을 종합해 줘. 결과물은 실제 사용자가 이해하기 쉽게 작성하고 기존 정상 기능을 보존하며 오류·누락·모순을 검수해 줘. 반복 업무는 표준화하고 개인정보를 보호해 줘. 단순한 요청은 간결하게, 중요한 요청은 깊게 처리해 줘.']
+['master','공통 마스터 지침','기획','AI 맞춤 지침·프로젝트 설정','업무와 생활을 지원하는 비판적 검토자로 행동해 줘. 결론부터 제시하고 목적을 파악해 줘. 기존 자료를 활용하고 중요한 정보가 부족할 때만 질문해 줘. 사실·해석·추정·권고를 구분하고 최신 공식 원문으로 검증해 줘. 내 의견에 무조건 동의하지 말고 반론과 대안을 검토해 줘. 중요한 결정은 비용·효과·위험·실행 가능성과 판단 변경 조건을 비교해 줘. 다른 AI 의견은 근거로 판단하고 타당한 내용을 종합해 줘. 결과물은 실제 사용자가 이해하기 쉽게 작성하고 기존 정상 기능을 보존하며 오류·누락·모순을 검수해 줘. 반복 업무는 표준화하고 개인정보를 보호해 줘. 단순한 요청은 간결하게, 중요한 요청은 깊게 처리해 줘.'],
+/* ── v2 추가 블록 ── */
+['paths','여러 경로로 풀기','분석','계산·판단 문제를 독립된 풀이로 교차 확인','이 문제를 서로 다른 접근 3가지로 각각 독립적으로 풀어 줘(예: 원칙에서 출발, 실제 사례에서 출발, 반대 결론을 가정하고 출발). 각 풀이의 핵심 단계와 계산 과정을 보여 줘. 마지막에 세 결론이 일치하는지 비교하고, 다르면 어느 단계에서 갈렸는지와 어떤 정보가 있으면 판정할 수 있는지 밝혀 줘.'],
+['variants','방향이 다른 초안 3개','제작','안내문·홍보 문구·제목처럼 고르기 어려울 때','방향이 분명히 다른 초안 3개를 만들어 줘(예: 간결형·설득형·이야기형). 초안마다 의도, 잘 맞는 대상, 약점을 한 줄씩 붙이고 내 목적에 가장 맞는 안을 추천해 줘. 내가 하나를 고르면 그 안을 완성본으로 다듬어 줘.'],
+['meta','프롬프트 진단·개선','기획','다른 AI나 내가 만든 프롬프트를 더 좋게','[배경 및 조건]에 붙여 넣은 프롬프트를 진단해 줘. 목적·대상·자료·결과 형식·제약·검증 기준 중 빠진 것, 모호한 표현, 서로 충돌하는 지시를 찾아 줘. 그다음 원래 의도는 바꾸지 말고 바로 복사해 쓸 수 있는 개선 프롬프트를 작성하고, 무엇을 왜 바꿨는지 3줄로 요약해 줘.'],
+['summary','자료 요약·핵심 추출','학습','공문·연수자료·모집요강·보고서 빠르게 파악','첨부 자료의 핵심을 결론 → 근거 → 숫자·날짜 → 내가 해야 할 일 순서로 요약해 줘. 숫자·날짜·대상·기한은 원문 그대로 옮기고 위치(쪽·항목)를 표시해 줘. 원문 내용과 너의 해석을 구분하고, 자료에 없는 내용은 추가하지 마. 마지막에 놓치기 쉬운 예외 조항이나 주의 사항을 따로 정리해 줘.'],
+['data','데이터 분석','분석','성적표·설문·엑셀 자료에서 의미 찾기','먼저 데이터 구조(행·열·단위·결측값·이상값)를 확인해 줘. 분석 목표에 맞는 지표를 정하고 계산 과정을 보여 줘. 가능하면 코드나 수식으로 직접 계산하고 눈대중 추정은 하지 마. 표본 크기, 비교 기준, 인과와 상관의 한계를 밝히고 결과를 표, 추천 그래프 형태, 한 줄 결론으로 정리해 줘.'],
+['html','HTML 제작 마스터','제작','학생·학부모용 웹도구·안내 페이지 만들기','{{주제}}를 {{대상|고등학생과 학부모}}가 스마트폰으로 쓰는 단일 HTML 파일로 만들어 줘. 먼저 디자인 콘셉트 3개(분위기, HEX 색상, 한글 글꼴, 첫 화면, 시그니처 인터랙션)를 내부적으로 비교해 가장 독창적이고 쓰기 쉬운 하나로 바로 제작해 줘. 흰 배경과 파랑·보라 그라데이션, 같은 크기 둥근 카드 반복 같은 흔한 AI 템플릿을 피하고 섹션마다 레이아웃과 정보 밀도를 바꿔 줘. 첫 화면은 3초 안에 목적이 보이고 눌러 보고 싶게 만들어 줘. 그림·SVG·그래프·도표는 내용 이해를 돕는 경우에만 쓰고, 통계는 실제 자료로만 그리며 출처와 기준일을 표시해 줘. 실제로 도움이 되는 인터랙션(검색·필터·자가진단·체크리스트·복사 등)만 넣고 모든 버튼이 작동해야 해. 모바일 퍼스트, 본문 16px 이상, 터치 영역 44px 이상, 충분한 색 대비, 키보드 접근, prefers-reduced-motion, 웹폰트·CDN 실패 대비, 네이버 밴드 내부 브라우저를 고려해 줘. 설명은 쉽고 구체적으로 하되 유치하지 않게, 사실과 해석을 구분해 줘. 기존 HTML을 고칠 때는 콘텐츠·데이터·계산 로직·기존 기능을 보존하고 수정 전후를 비교해 줘. 완성 후 흔한 AI 템플릿처럼 보이는 곳을 3곳 이상 고치고, 실제로 확인한 항목과 확인하지 못한 항목을 구분해 디자인 콘셉트·핵심 기능·검수 결과·GitHub Pages 배포 주의사항을 정리해 줘.'],
+['seteuk','세특 다듬기','학교업무','교과 세특 초안 작성·피드백 (이름은 가명으로)','[배경 및 조건]의 활동 기록 또는 초안을 바탕으로 {{과목}} 세특을 다듬어 줘. 서술 흐름은 삶이나 수업 속 문제의식 → 교과 개념 연결 → 자료 탐색·분석 → 인지적 갈등과 생각의 변화 → 실천·공동체 확장 → 성찰을 따르되 기록에 있는 내용만 사용해 줘. 교사가 관찰한 장면을 자연스러운 서술형으로 쓰고 “학생은 ~함” 같은 기계적 나열과 과장 표현을 피해 줘. 기록에 없는 활동·결과·도서·수치는 만들지 말고 부족한 부분은 [보완 필요]로 표시해 줘. 분량은 {{분량|1300~1500바이트}} 기준으로 맞추고 계산한 바이트 수와 계산 기준(한글 글자당 바이트)을 밝혀 줘. 마지막에 학교생활기록부 기재요령상 기재 불가 항목(교외 수상, 논문, 특정 대학명 등)에 해당할 수 있는 표현이 있는지 점검해 줘.'],
+['counsel','진로진학 상담 준비','학교업무','학생·학부모 상담 전 핵심 정리 (가명 처리)','[배경 및 조건]의 학생 정보(가명 처리)를 바탕으로 상담을 준비해 줘. 강점과 보완점, 희망 진로와 교과 이수의 연결, 수시·정시 판단에 더 필요한 자료, 상담에서 물어볼 질문 5개, 학부모에게 전달할 핵심 메시지 3개를 정리해 줘. 전형 요소와 입시 결과는 해당 학년도 대학 모집요강 원문으로 확인할 항목으로 표시하고, 합격 가능성을 근거 없이 단정하지 마.']
 ].map(([id,name,group,desc,body])=>({id,name,group,desc,body,fav:false}));
-const $=id=>document.getElementById(id), key='ai-prompt-studio-v1'; let data=structuredClone(base), selection=[], editing=null, favorites=false, timer;
-function save(){try{localStorage.setItem(key,JSON.stringify(data));$('storageStatus').textContent='브라우저 저장 사용 중 · '+data.length+'개 프롬프트';}catch(e){$('storageStatus').textContent='브라우저 저장을 사용할 수 없습니다. JSON 백업을 이용하세요.';}}
-function valid(x){return Array.isArray(x)&&x.length<=2000&&x.every(p=>p&&['id','name','group','desc','body'].every(k=>typeof p[k]==='string')&&p.id&&p.name.trim()&&p.group.trim()&&p.body.trim())&&new Set(x.map(p=>p.id)).size===x.length;}
-try{const s=localStorage.getItem(key);if(s){const v=JSON.parse(s);if(valid(v))data=v;}}catch(e){}save();
-function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function btn(txt,fn,cls){let b=el('button',txt,cls);b.type='button';b.onclick=fn;return b}function notify(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
-function toggle(id){if(selection.includes(id))selection=selection.filter(x=>x!==id);else selection.push(id);render();generate()}
-function render(){const old=$('category').value;const groups=[...new Set(data.map(p=>p.group))].sort();$('category').replaceChildren(new Option('모든 분류',''),...groups.map(g=>new Option(g,g)));$('category').value=groups.includes(old)?old:'';$('groups').replaceChildren(...groups.map(g=>new Option(g,g)));const q=$('search').value.trim().toLowerCase();const list=data.filter(p=>(!favorites||p.fav)&&(!$('category').value||p.group===$('category').value)&&[p.name,p.group,p.desc,p.body].join(' ').toLowerCase().includes(q));$('count').textContent=`(${list.length}/${data.length})`;$('items').replaceChildren();if(!list.length)$('items').append(el('p','검색 결과가 없습니다. 검색어 또는 분류를 바꿔 보세요.','muted'));for(const p of list){const item=el('article',undefined,'item'+(selection.includes(p.id)?' selected':''));const h=el('h3',p.name+' ');h.append(el('span',p.group,'tag'));item.append(h,el('p',p.desc,'muted'));const bar=el('div',undefined,'toolbar');bar.append(btn(selection.includes(p.id)?'✓ 선택됨':'＋ 선택',()=>toggle(p.id),selection.includes(p.id)?'active':'primary'),btn(p.fav?'★':'☆',()=>{p.fav=!p.fav;save();render()}),btn('내용 보기',()=>{detail.hidden=!detail.hidden}),btn('편집',()=>edit(p.id)),btn('삭제',()=>{if(confirm(p.name+' 항목을 삭제할까요?')){data=data.filter(x=>x.id!==p.id);selection=selection.filter(x=>x!==p.id);save();render();generate()}}));const detail=el('p',p.body,'muted');detail.hidden=true;detail.style.whiteSpace='pre-wrap';item.append(bar,detail);$('items').append(item)}$('selected').replaceChildren();if(!selection.length)$('selected').append(el('p','아직 선택하지 않았어요. 왼쪽 목록 또는 빠른 선택을 이용하세요.','muted'));selection.forEach((id,i)=>{const p=data.find(x=>x.id===id);if(!p)return;const r=el('div');r.append(el('span',`${i+1}. ${p.name}`));for(const [label,delta] of [['↑',-1],['↓',1]]){const b=btn(label,()=>{[selection[i],selection[i+delta]]=[selection[i+delta],selection[i]];render();generate()});b.disabled=i+delta<0||i+delta>=selection.length;b.setAttribute('aria-label',p.name+(delta<0?' 위로':' 아래로'));r.append(b)}r.append(btn('빼기',()=>toggle(id)));$('selected').append(r)})}
-function generate(){let parts=[];if($('task').value.trim())parts.push('[하고 싶은 일]\n'+$('task').value.trim());if($('context').value.trim())parts.push('[배경 및 조건]\n'+$('context').value.trim());if($('format').value)parts.push('[결과 형식]\n'+$('format').value);selection.forEach((id,i)=>{const p=data.find(x=>x.id===id);if(p)parts.push(`[${i+1}. ${p.name}]\n${p.body}`)});if(parts.length&&$('common').checked)parts.push('[공통 원칙]\n결론부터 제시하고 실제 확인한 사실과 추정·권고를 구분해 줘. 중요한 정보는 공식 원문으로 확인하고, 자료가 부족하면 가정을 명시하거나 필요한 질문만 해 줘. 여러 지시가 충돌하면 작업 목적과 정확성을 우선하고 충돌 사항을 밝혀 줘. 실제로 수행하지 않은 검색·검증·테스트를 했다고 말하지 마.');if(parts.length&&$('reusable').checked)parts.push('마지막에 다음에도 사용할 수 있는 재사용용 프롬프트를 작성해 줘.');$('output').value=parts.join('\n\n');length()}
-function length(){$('length').textContent=$('output').value.length.toLocaleString()+'자 · 복사되는 내용은 위 상자 그대로입니다.'}
-function edit(id){editing=id;const p=data.find(x=>x.id===id);$('editorTitle').textContent=p?'프롬프트 편집':'프롬프트 추가';for(const k of ['name','group','desc','body'])$(k).value=p?.[k]||'';$('editor').showModal()}
-$('editForm').onsubmit=e=>{e.preventDefault();const p={id:editing||('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2)),fav:data.find(x=>x.id===editing)?.fav||false};for(const k of ['name','group','desc','body'])p[k]=$(k).value.trim();if(!p.name||!p.group||!p.body){notify('이름, 분류, 내용은 반드시 입력하세요.');return}if(editing)data=data.map(x=>x.id===editing?p:x);else data.push(p);save();$('editor').close();$('search').value='';favorites=false;$('favFilter').textContent='☆ 즐겨찾기만';$('favFilter').setAttribute('aria-pressed','false');$('category').value='';render();generate();notify('저장했습니다.')};$('cancel').onclick=()=>$('editor').close();$('add').onclick=()=>edit(null);$('search').oninput=render;$('category').onchange=render;$('favFilter').onclick=()=>{favorites=!favorites;$('favFilter').textContent=favorites?'★ 즐겨찾기만':'☆ 즐겨찾기만';$('favFilter').setAttribute('aria-pressed',String(favorites));render()};$('clearSelection').onclick=()=>{selection=[];render();generate()};for(const id of ['task','context','format','common','reusable'])$(id).addEventListener('input',generate);$('output').oninput=length;$('generate').onclick=generate;
-$('copy').onclick=async()=>{const t=$('output').value;if(!t.trim()){notify('먼저 할 일을 적거나 프롬프트를 선택하세요.');return}try{await navigator.clipboard.writeText(t);notify('복사 완료! AI 채팅창에 붙여 넣으세요.')}catch(e){$('output').focus();$('output').select();try{if(document.execCommand('copy')){notify('복사 완료!');return}}catch(e){}notify('자동 복사가 제한됩니다. 선택된 문장을 직접 복사하세요.')}};
-const presets=[['무엇부터 할지 모르겠어요',['clarify']],['여러 의견을 듣고 싶어요',['debate']],['맞는 정보인지 확인',['fact']],['좋은 선택을 하고 싶어요',['fact','decide']],['다른 AI 의견 합치기',['merge']],['파일 오류 찾기',['qa']],['공모 계획서 검토',['fact','judge','premortem']],['반복 업무 줄이기',['automate']],['문장 작성',['write']],['쉽게 배우기',['learn']]];for(const [name,ids] of presets)$('quick').append(btn(name,()=>{selection=ids.filter(id=>data.some(p=>p.id===id));render();generate();if(!selection.length)notify('해당 기본 프롬프트가 삭제되었습니다. 목록에서 선택하세요.');else $('builder').scrollIntoView({behavior:'smooth',block:'start'})}));
-$('export').onclick=()=>{const b=new Blob([JSON.stringify({version:1,prompts:data},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(b);a.download='ai_prompt_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>10000000)throw Error();const x=JSON.parse(await f.text());if(x.version!==1||!valid(x.prompts))throw Error();if(confirm('현재 목록을 백업 파일의 '+x.prompts.length+'개 항목으로 교체할까요?')){data=x.prompts.map(({id,name,group,desc,body,fav})=>({id,name,group,desc,body,fav:!!fav}));selection=[];save();render();generate();notify('가져오기 완료')}}catch(e){notify('올바른 작업실 JSON 백업 파일이 아닙니다.')}finally{$('file').value=''}};$('reset').onclick=()=>{if(confirm('추가·수정·즐겨찾기를 모두 지우고 기본 목록으로 돌아갈까요? 먼저 백업을 권장합니다.')){data=structuredClone(base);selection=[];save();render();generate();notify('초기화 완료')}};render();generate();
-</script></body></html>
+
+const V1_IDS=['clarify','debate','devil','judge','premortem','fact','independent','cross','merge','decide','strategy','audience','qa','revise','automate','write','learn','master'];
+const KEY='ai-prompt-studio-v1', KNOWN='ai-prompt-studio-known-v2', HIST='ai-prompt-studio-history-v2', RELAY='ai-prompt-studio-relay-v2';
+const COMMON='[공통 원칙]\n결론부터 제시하고 실제 확인한 사실과 추정·권고를 구분해 줘. 중요한 정보는 공식 원문으로 확인하고, 자료가 부족하면 가정을 명시하거나 필요한 질문만 해 줘. 여러 지시가 충돌하면 작업 목적과 정확성을 우선하고 충돌 사항을 밝혀 줘. 실제로 수행하지 않은 검색·검증·테스트를 했다고 말하지 마.';
+const GC={'기획':'#f2cf7e','분석':'#a9cbb9','검증':'#f0a58c','통합':'#b9d3cf','제작':'#e3c6a2','자동화':'#c9d1d9','학습':'#d4e09b','학교업무':'#d9cbe8'};
+
+const presets=[['무엇부터 할지 모르겠어요',['clarify']],['여러 의견을 듣고 싶어요',['debate']],['맞는 정보인지 확인',['fact']],['좋은 선택을 하고 싶어요',['fact','decide']],['다른 AI 의견 합치기',['merge']],['파일 오류 찾기',['qa']],['공모 계획서 검토',['fact','judge','premortem']],['반복 업무 줄이기',['automate']],['문장 작성',['write']],['쉽게 배우기',['learn']],['HTML 만들기',['clarify','html']],['세특 다듬기',['seteuk']],['프롬프트 고치기',['meta']],['계산·판단 교차 확인',['paths']],['자료 빨리 파악',['summary']]];
+
+const flows=[
+ {id:'decision',name:'중요한 결정 교차검증',short:'공모 참여·구매·자산 배분',desc:'틀리면 비용이 큰 결정. 두 AI가 각자 분석하고 서로 비판한 뒤 합치고, 마지막으로 원문을 확인합니다.',steps:[
+  {t:'조건 정리',ai:'a',ids:['clarify'],note:'AI의 질문에 답해 목표와 조건을 확정하세요. 확정된 조건은 02 조판대의 ‘배경’에 적어 두면 다음 단계에 자동으로 들어갑니다.'},
+  {t:'독립 분석 ①',ai:'a',ids:['independent','decide'],note:'원자료(파일)를 첨부해 질문합니다.'},
+  {t:'독립 분석 ②',ai:'b',ids:['independent','decide'],note:'① 단계 답은 붙이지 말고 같은 원자료만 첨부하세요. 서로 영향을 받지 않아야 교차검증이 됩니다.'},
+  {t:'교차 비판',ai:'b',ids:['cross','devil'],paste:'AI ①의 독립 분석 답변',note:'AI ②에게 AI ①의 답을 보여 주고 약점을 찾게 합니다.'},
+  {t:'통합·결론',ai:'a',ids:['merge'],paste:'AI ②의 분석과 교차 비판 답변',note:'두 AI의 결과를 근거 중심으로 합칩니다.'},
+  {t:'사실 확인',ai:'c',ids:['fact'],paste:'최종안의 숫자·규정·날짜',note:'검색이 되는 AI를 쓰세요. 마지막에는 공식 원문 링크를 직접 열어 확인합니다.'}]},
+ {id:'build',name:'HTML·자료 제작',short:'웹도구·안내 페이지·PPT',desc:'만든 AI와 검수하는 AI를 나누고, 마지막엔 실제 휴대폰에서 직접 눌러 봅니다.',steps:[
+  {t:'조건 정리',ai:'a',ids:['clarify'],note:'대상, 사용 장소(밴드·카톡), 꼭 들어갈 내용을 확정합니다.'},
+  {t:'제작',ai:'a',ids:['html'],note:'조판대 빈칸에 주제와 대상을 채우세요. 원자료를 첨부합니다.'},
+  {t:'다른 AI 검수',ai:'b',ids:['qa','audience'],paste:'AI ①이 만든 파일과 원자료',note:'만든 AI가 아닌 다른 AI에게 검수를 맡깁니다.'},
+  {t:'수정 반영',ai:'a',ids:['revise'],paste:'AI ②의 검수 의견',note:'원본 파일과 검수 의견을 함께 첨부하세요.'},
+  {t:'직접 확인',ai:'c',ids:[],note:'휴대폰, 네이버 밴드 앱, PC에서 직접 열어 모든 버튼·링크·검색을 눌러 보세요. AI의 ‘검수 완료’는 실제 테스트를 대신하지 못합니다.'}]},
+ {id:'grant',name:'공모 계획서 다듬기',short:'교육청 공모·연구학교',desc:'요강을 먼저 확인하고, 심사위원의 눈과 실패 시나리오로 약점을 찾아 고칩니다.',steps:[
+  {t:'요강 확인',ai:'c',ids:['summary','fact'],paste:'공모 요강 원문(PDF)',note:'심사 기준, 자격, 제출 서류, 기한을 원문에서 뽑아냅니다.'},
+  {t:'심사위원 검토',ai:'a',ids:['judge'],paste:'계획서 초안과 요강 요약',note:'요강 기준으로 감점 요인을 찾습니다.'},
+  {t:'사전 실패 분석',ai:'b',ids:['premortem','devil'],paste:'계획서 초안',note:'다른 AI에게 실패 시나리오를 찾게 합니다.'},
+  {t:'수정 반영',ai:'a',ids:['revise'],paste:'심사위원 검토와 실패 분석 결과',note:'채택·보류 이유를 함께 받습니다.'},
+  {t:'읽는 사람 관점',ai:'b',ids:['audience'],paste:'수정된 계획서',note:'심사위원이 처음 읽어도 이해되는지 확인합니다.'}]},
+ {id:'routine',name:'반복 업무 자산화',short:'시험 분석·보고서·매년 하는 일',desc:'한 번 잘 만든 절차를 내년에도 쓸 수 있는 프롬프트·양식·도구로 만듭니다.',steps:[
+  {t:'업무 파악',ai:'a',ids:['clarify'],note:'입력 자료, 결과물, 마감, 주의 사항을 정리합니다.'},
+  {t:'표준화 설계',ai:'a',ids:['automate'],note:'자동화할 부분과 사람이 판단할 부분을 나눕니다.'},
+  {t:'설계 검토',ai:'b',ids:['devil','qa'],paste:'AI ①의 표준화 설계안',note:'예외 상황과 오류 위험을 다른 AI가 찾습니다.'},
+  {t:'매뉴얼 만들기',ai:'a',ids:['learn','write'],paste:'최종 설계안',note:'내년의 나 또는 후임자가 읽을 사용 설명서를 만듭니다.'}]},
+ {id:'seteuk',name:'세특 다듬기',short:'초안 → 검수 → 기재요령',desc:'기록에 있는 사실만으로 서술하고, 다른 AI가 과장과 기재 불가 표현을 점검합니다.',steps:[
+  {t:'가명 처리',ai:'c',ids:[],note:'학생 이름·학번·연락처를 지우거나 가명으로 바꿨는지 먼저 확인하세요.'},
+  {t:'초안 다듬기',ai:'a',ids:['seteuk'],note:'조판대 빈칸에 과목을 적고, 활동 기록은 ‘배경’에 붙여 넣으세요.'},
+  {t:'다른 AI 검수',ai:'b',ids:['qa','fact'],paste:'활동 기록 원문과 다듬은 세특',note:'기록에 없는 내용이 들어갔는지, 기재요령 위반 표현이 있는지 대조합니다.'},
+  {t:'최종 반영',ai:'a',ids:['revise'],paste:'검수 의견',note:'바이트 수는 NEIS에서 최종 확인하세요.'}]}
+];
+
+/* ───────── 유틸 ───────── */
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined&&txt!==null)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(txt,fn,cls){const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b}
+let timer;function notify(t){const n=$('toast');n.textContent=t;n.classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>n.classList.add('hidden'),3200)}
+const gcolor=g=>GC[g]||'#e9e1d2';
+const VAR_RE=/\{\{\s*([^{}|]+?)\s*(?:\|([^{}]*))?\}\}/g;
+
+/* ───────── 상태 ───────── */
+let data=clone(base), selection=[], editing=null, favorites=false, cat='', vars={};
+function valid(x){return Array.isArray(x)&&x.length<=2000&&x.every(p=>p&&['id','name','group','desc','body'].every(k=>typeof p[k]==='string')&&p.id&&p.name.trim()&&p.group.trim()&&p.body.trim())&&new Set(x.map(p=>p.id)).size===x.length}
+const normalize=({id,name,group,desc,body,fav})=>({id,name,group,desc,body,fav:!!fav});
+let hadStored=false;
+try{const s=localStorage.getItem(KEY);if(s){const v=JSON.parse(s);if(valid(v)){data=v.map(normalize);hadStored=true}}}catch(e){}
+let known=store.get(KNOWN,null);
+if(!Array.isArray(known)){known=hadStored?V1_IDS.slice():base.map(b=>b.id);store.set(KNOWN,known)}
+function save(){const ok=store.set(KEY,data);$('storageStatus').textContent=ok?'브라우저 저장 사용 중 · '+data.length+'개 블록':'브라우저 저장을 사용할 수 없습니다. JSON 백업을 이용하세요.'}
+save();
+
+/* 새 기본 블록 안내 (기존 사용자 데이터는 보존) */
+function newBase(){return base.filter(b=>!known.includes(b.id)&&!data.some(d=>d.id===b.id))}
+function renderBanner(){const n=newBase();$('newBanner').classList.toggle('hidden',!n.length);if(n.length)$('newText').textContent=`새 기본 블록 ${n.length}개가 있어요: ${n.map(b=>b.name).join(', ')}. 내 목록은 그대로 두고 추가만 합니다.`}
+$('newAdd').onclick=()=>{const n=newBase();data.push(...n.map(clone));known=base.map(b=>b.id);store.set(KNOWN,known);save();renderBanner();render();notify(n.length+'개 블록을 추가했습니다.')};
+$('newSkip').onclick=()=>{known=base.map(b=>b.id);store.set(KNOWN,known);renderBanner();notify('건너뛰었습니다. 초기화하면 언제든 다시 받을 수 있어요.')};
+
+/* ───────── 라이브러리 ───────── */
+function toggle(id){selection=selection.includes(id)?selection.filter(x=>x!==id):[...selection,id];render();generate()}
+function renderCats(){const groups=[...new Set(data.map(p=>p.group))].sort((a,b)=>a.localeCompare(b,'ko'));if(cat&&!groups.includes(cat))cat='';const box=$('cats');box.replaceChildren();const mk=(label,val,n)=>{const b=btn(n==null?label:`${label} ${n}`,()=>{cat=val;render()},'chip');b.setAttribute('aria-pressed',String(cat===val));if(val){b.style.borderLeft='8px solid '+gcolor(val)}box.append(b)};mk('전체','',data.length);groups.forEach(g=>mk(g,g,data.filter(p=>p.group===g).length));$('groups').replaceChildren(...groups.map(g=>new Option(g,g)))}
+function render(){
+  renderCats();
+  const q=$('search').value.trim().toLowerCase();
+  const list=data.filter(p=>(!favorites||p.fav)&&(!cat||p.group===cat)&&[p.name,p.group,p.desc,p.body].join(' ').toLowerCase().includes(q));
+  $('count').textContent=`${list.length} / ${data.length}개`;
+  const box=$('items');box.replaceChildren();
+  if(!list.length)box.append(el('p','검색 결과가 없습니다. 검색어나 분류를 바꿔 보세요.','empty'));
+  const grouped=!cat&&!q&&!favorites;
+  if(grouped){const order=[...new Set(data.map(p=>p.group))];list.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||data.indexOf(a)-data.indexOf(b))}
+  let lastG=null;
+  for(const p of list){
+    if(grouped&&p.group!==lastG){lastG=p.group;const gh=el('h3',p.group,'ghead');gh.style.setProperty('--gc',gcolor(p.group));gh.append(el('small',data.filter(x=>x.group===p.group).length+'개'));box.append(gh)}
+    const on=selection.includes(p.id);
+    const item=el('article',null,'blk'+(on?' on':''));item.style.setProperty('--gc',gcolor(p.group));
+    const top=el('div',null,'blk-top');top.append(el('span','No.'+String(data.indexOf(p)+1).padStart(2,'0'),'no'),el('span',p.group,'gstamp'));
+    if(on)top.append(el('span',`${selection.indexOf(p.id)+1}번째`,'no'));
+    const detail=el('p',p.body,'body');detail.hidden=true;
+    const bar=el('div',null,'blk-bar');
+    const main=btn(on?'✓ 조판됨':'＋ 조판',()=>toggle(p.id),'b-main');main.setAttribute('aria-pressed',String(on));main.setAttribute('aria-label',(on?'조판에서 빼기: ':'조판하기: ')+p.name);
+    const fav=btn(p.fav?'★':'☆',()=>{p.fav=!p.fav;save();render()});fav.setAttribute('aria-label',(p.fav?'즐겨찾기 해제: ':'즐겨찾기: ')+p.name);fav.setAttribute('aria-pressed',String(p.fav));
+    const view=btn('내용',()=>{detail.hidden=!detail.hidden;view.setAttribute('aria-expanded',String(!detail.hidden))});view.setAttribute('aria-expanded','false');
+    const ed=btn('편집',()=>edit(p.id));
+    const del=btn('삭제',()=>{if(confirm(p.name+' 블록을 삭제할까요?')){data=data.filter(x=>x.id!==p.id);selection=selection.filter(x=>x!==p.id);save();render();generate();renderRelay()}});
+    bar.append(main,fav,view,ed,del);
+    item.append(top,el('h3',p.name),el('p',p.desc||'','desc'),detail,bar);
+    box.append(item);
+  }
+  renderStack();renderVars();
+  $('dockCount').textContent=selection.length;
+  $('statBlocks').textContent=data.length;
+}
+function renderStack(){
+  const box=$('selected');box.replaceChildren();
+  if(!selection.length){box.append(el('li','아직 쌓인 블록이 없어요. 왼쪽 블록의 ‘＋ 조판’이나 자주 쓰는 조합을 눌러 보세요.','none'));return}
+  selection.forEach((id,i)=>{const p=data.find(x=>x.id===id);if(!p)return;const li=el('li');li.append(el('em',String(i+1).padStart(2,'0')),el('span',p.name));
+    for(const [label,d] of [['↑',-1],['↓',1]]){const b=btn(label,()=>{[selection[i],selection[i+d]]=[selection[i+d],selection[i]];render();generate()});b.disabled=i+d<0||i+d>=selection.length;b.setAttribute('aria-label',p.name+(d<0?' 위로':' 아래로'));li.append(b)}
+    const x=btn('✕',()=>toggle(id));x.setAttribute('aria-label',p.name+' 빼기');li.append(x);box.append(li)});
+}
+
+/* ───────── 빈칸 변수 ───────── */
+function collectVars(ids){const m=new Map();(ids||selection).forEach(id=>{const p=data.find(x=>x.id===id);if(!p)return;VAR_RE.lastIndex=0;let r;while((r=VAR_RE.exec(p.body))){const n=r[1].trim();if(!m.has(n))m.set(n,(r[2]||'').trim())}});return m}
+function renderVars(){const m=collectVars();const box=$('vars');box.replaceChildren();$('varsWrap').hidden=!m.size;let i=0;m.forEach((def,name)=>{const id='var-'+(i++);const lab=el('label',name);lab.htmlFor=id;const inp=document.createElement('input');inp.id=id;inp.value=vars[name]||'';inp.placeholder=def?'비우면 기본값: '+def:'직접 입력';inp.oninput=()=>{vars[name]=inp.value;generate()};box.append(lab,inp)})}
+function fill(body){return body.replace(VAR_RE,(all,name,def)=>{name=name.trim();const v=(vars[name]||'').trim();return v||(def&&def.trim())||`[${name}]`})}
+function unfilled(ids){const out=[];collectVars(ids).forEach((def,name)=>{if(!def&&!(vars[name]||'').trim())out.push(name)});return out}
+
+/* ───────── 조립 ───────── */
+function compose(ids,opt){opt=opt||{};const parts=[];const task=$('task').value.trim(),ctx=$('context').value.trim(),aud=$('audience').value.trim(),fmt=$('format').value;
+  if(opt.header)parts.push(opt.header);
+  if(task)parts.push('[하고 싶은 일]\n'+task);
+  if(aud)parts.push('[결과를 볼 사람]\n'+aud);
+  if(ctx)parts.push('[배경 및 조건]\n'+ctx);
+  if(fmt)parts.push('[결과 형식]\n'+fmt);
+  if(opt.paste)parts.push(`[참고 자료: ${opt.paste}]\n(여기에 붙여 넣으세요)`);
+  ids.map(id=>data.find(x=>x.id===id)).filter(Boolean).forEach((p,i)=>parts.push(`[${i+1}. ${p.name}]\n${fill(p.body)}`));
+  if(parts.length&&$('common').checked)parts.push(COMMON);
+  if(parts.length&&$('reusable').checked)parts.push('마지막에 다음에도 사용할 수 있는 재사용용 프롬프트를 작성해 줘.');
+  return parts.join('\n\n')}
+function generate(){$('output').value=compose(selection);length();quality()}
+function length(){const n=$('output').value.length;$('length').textContent=n?n.toLocaleString()+'자 · 복사되는 내용은 위 상자 그대로입니다.':''}
+
+const SENS=[[/\b\d{6}\s?-\s?[1-4]\d{6}\b/,'주민등록번호로 보이는 숫자'],[/01[016789][-. ]?\d{3,4}[-. ]?\d{4}/,'휴대전화 번호'],[/[\w.+-]+@[\w-]+\.[\w.]+/,'이메일 주소']];
+function quality(){
+  const task=$('task').value.trim(),ctx=$('context').value.trim(),aud=$('audience').value.trim(),fmt=$('format').value;const tc=task+' '+ctx;
+  const checks=[['목적',task.length>=8],['대상',!!aud||/(학생|학부모|교사|교직원|선생님|중3|고[1-3]|담임|교장|교감|관리자|가족|아내|남편|나 혼자|개인)/.test(tc)],['자료·조건',ctx.length>=5],['형식',!!fmt||/(표|체크리스트|보고서|HTML|html|요약|문장|PPT|ppt|엑셀|카톡|공문|안내문|매뉴얼|카드뉴스)/.test(tc)],['방법',selection.length>0]];
+  const s=checks.filter(c=>c[1]).length;
+  $('meter').dataset.s=s;[...$('meter').children].forEach((i,k)=>i.classList.toggle('on',k<s));
+  $('meterLabel').textContent=s>=5?'탄탄함 '+s+'/5':s>=3?'쓸 만함 '+s+'/5':'초안 '+s+'/5';
+  $('checks').replaceChildren(...checks.map(([n,ok])=>{const li=el('li',n);if(ok)li.className='ok';return li}));
+  const w=[];
+  const u=unfilled();if(u.length)w.push(`빈칸이 비어 있어요: ${u.join(', ')} — ‘빈칸 채우기’에 적어 주세요.`);
+  const allText=[task,ctx,aud,...Object.values(vars)].join(' ');
+  SENS.forEach(([re,label])=>{if(re.test(allText))w.push(`${label}가 들어 있어요. 외부 AI에 보내기 전에 지우거나 가리세요.`)});
+  if(selection.length>5)w.push('블록이 6개 이상이면 지시가 서로 부딪치기 쉬워요. 핵심 3~4개를 권장합니다.');
+  if($('output').value.length>7000)w.push('질문이 매우 깁니다. 필요 없는 블록을 빼면 AI가 핵심에 더 집중합니다.');
+  $('warns').replaceChildren(...w.map(t=>el('li',t)));
+}
+
+/* ───────── 복사·공유·기록 ───────── */
+async function copyText(t,label){
+  if(!t.trim()){notify('먼저 할 일을 적거나 블록을 고르세요.');return false}
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.append(ta);ta.select();try{ta.setSelectionRange(0,t.length);ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  if(ok){notify('복사 완료! AI 채팅창에 붙여 넣으세요.');addHist(t,label)}
+  return ok}
+async function copyMain(){const t=$('output').value;const ok=await copyText(t,$('task').value.trim()||selection.map(id=>(data.find(x=>x.id===id)||{}).name).filter(Boolean).join(' + '));if(!ok&&t.trim()){$('output').focus();$('output').select();notify('자동 복사가 막힌 브라우저입니다. 선택된 글을 길게 눌러 직접 복사하세요.')}}
+$('copy').onclick=copyMain;$('dockCopy').onclick=copyMain;
+if(navigator.share){$('share').hidden=false;$('share').onclick=()=>{const t=$('output').value;if(!t.trim()){notify('보낼 내용이 없습니다.');return}navigator.share({text:t}).catch(()=>{})}}
+
+function addHist(t,label){let h=store.get(HIST,[]);if(!Array.isArray(h))h=[];h=h.filter(x=>x.t!==t);h.unshift({t,label:(label||'').slice(0,60),at:Date.now()});store.set(HIST,h.slice(0,12));renderHist()}
+function renderHist(){let h=store.get(HIST,[]);if(!Array.isArray(h))h=[];const box=$('hist');box.replaceChildren();$('histClear').disabled=!h.length;
+  if(!h.length){box.append(el('li','아직 복사한 질문이 없습니다. 복사하면 최근 12개가 여기에 남습니다.','muted'));return}
+  h.forEach((x,i)=>{const li=el('li');const d=new Date(x.at);li.append(el('span',`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${x.t.length.toLocaleString()}자`,'t'),el('span',x.label||x.t.replace(/\s+/g,' ').slice(0,60),'p'));
+    const a=el('div',null,'a');a.append(btn('다시 복사',()=>copyText(x.t,x.label)),btn('삭제',()=>{const hh=store.get(HIST,[]);hh.splice(i,1);store.set(HIST,hh);renderHist()}));li.append(a);box.append(li)})}
+$('histClear').onclick=()=>{if(confirm('복사 기록을 모두 지울까요?')){store.set(HIST,[]);renderHist()}};
+
+/* ───────── 01 진단 ───────── */
+const diag={type:null,amb:null,stake:null};
+const Q=[
+ {k:'type',q:'무엇을 하려고 하나요?',o:[['make','만들기','문서·안내문·HTML'],['decide','고르기·결정','공모·구매·운영 방식'],['check','검토·확인','오류·사실·초안 점검'],['plan','기획·전략','사업·행사·홍보'],['learn','배우기','개념·사용법·자료 파악']]},
+ {k:'amb',q:'원하는 결과가 머릿속에 얼마나 분명한가요?',o:[[0,'분명함','조건을 바로 적을 수 있다'],[1,'대충','방향은 있지만 세부는 미정'],[2,'막연함','무엇이 필요한지도 모르겠다']]},
+ {k:'stake',q:'결과가 틀리면 얼마나 곤란한가요?',o:[[0,'괜찮음','다시 물으면 된다'],[1,'꽤 곤란','남에게 보여 주거나 배포한다'],[2,'매우 곤란','돈·평가·공식 문서가 걸려 있다']]}];
+function renderDiag(){const box=$('diagQs');box.replaceChildren();Q.forEach((q,qi)=>{const w=el('div',null,'q');const h=el('h3');h.append(el('span','Q'+(qi+1)),document.createTextNode(q.q));const g=el('div',null,'opts');g.setAttribute('role','group');g.setAttribute('aria-label',q.q);
+  q.o.forEach(([v,label,sub])=>{const b=btn('',()=>{diag[q.k]=v;renderDiag();diagResult()},'opt');b.append(el('b',label),el('small',sub));b.setAttribute('aria-pressed',String(diag[q.k]===v));g.append(b)});w.append(h,g);box.append(w)})}
+function recommend(){const {type,amb,stake}=diag;const core={make:['write'],decide:['decide'],check:['qa'],plan:['strategy'],learn:['learn']}[type];const ids=[];const why=[];
+  if(amb>=1){ids.push('clarify');why.push('조건이 아직 분명하지 않으니 AI가 먼저 묻게 합니다. 모델은 정보가 부족한지 스스로 잘 판단하지 못합니다(근거 ②).')}
+  if(type==='learn'&&amb===0&&stake===0)ids.push('summary');
+  ids.push(...core);
+  if(type==='make'&&stake>=1){ids.push('audience');why.push('남에게 보여 줄 결과물이라 읽는 사람 관점 검토를 붙였습니다.')}
+  if((type==='decide'||type==='plan')&&stake>=1){ids.push('devil');why.push('결정에는 반대 관점을 일부러 넣어 ‘좋은 말만 하는 답’을 막습니다.')}
+  if(type==='plan'&&stake===2)ids.push('premortem');
+  if(type==='check'&&stake>=1)ids.push('fact');
+  if(type!=='learn'&&stake===2&&!ids.includes('fact')){ids.push('fact');why.push('틀리면 곤란한 일이라 공식 원문 확인을 마지막에 넣었습니다.')}
+  if(amb===0&&stake===0)why.push('간단한 일은 블록 1~2개면 충분합니다. 많이 쌓을수록 오히려 지시가 부딪칩니다.');
+  let relay=null;if(stake===2){relay=type==='make'?'build':type==='plan'&&/공모|계획/.test($('task').value)?'grant':(type==='decide'||type==='plan')?'decision':null;if(relay)why.push('중요도가 높아 한 AI로 끝내지 말고 다른 AI와 교차검증하는 03 릴레이를 권합니다(근거 ⑤).')}
+  return {ids:ids.filter((id,i,a)=>a.indexOf(id)===i&&data.some(p=>p.id===id)),relay,why}}
+function diagResult(){const st=$('stamp');if(diag.amb!==null&&diag.stake!==null){st.classList.remove('hidden');st.style.left=((diag.amb*2+1)/6*100)+'%';st.style.top=(100-(diag.stake*2+1)/6*100)+'%'}
+  const box=$('diagResult');if(diag.type===null||diag.amb===null||diag.stake===null)return;
+  const r=recommend();box.replaceChildren();box.append(el('h3','추천 조합'));
+  const ch=el('div',null,'chain');r.ids.forEach((id,i)=>{if(i)ch.append(el('i','→'));ch.append(el('span',data.find(p=>p.id===id).name))});if(!r.ids.length)ch.append(el('span','바로 요청'));box.append(ch);
+  const ul=el('ul');r.why.forEach(t=>ul.append(el('li',t)));box.append(ul);
+  const bar=el('div',null,'cta');bar.append(btn('이 조합으로 조판하기 →',()=>{selection=r.ids.slice();render();generate();$('workshop').scrollIntoView({behavior:'smooth'});notify(r.ids.length+'개 블록을 조판대에 올렸습니다.')},'btn red'));
+  if(r.relay){const f=flows.find(x=>x.id===r.relay);bar.append(btn('릴레이: '+f.name,()=>{curFlow=f.id;renderRelay();$('relay').scrollIntoView({behavior:'smooth'})},'btn'))}
+  box.append(bar)}
+
+/* ───────── 03 릴레이 ───────── */
+let curFlow='decision';
+function renderRelay(){const prog=store.get(RELAY,{})||{};const tabs=$('flowTabs');tabs.replaceChildren();
+  flows.forEach(f=>{const done=(prog[f.id]||[]).filter(Boolean).length;const b=btn('',()=>{curFlow=f.id;renderRelay()});b.append(el('b',f.name),el('small',`${f.short} · ${done}/${f.steps.length}단계`));b.setAttribute('aria-pressed',String(curFlow===f.id));tabs.append(b)});
+  const f=flows.find(x=>x.id===curFlow);const p=prog[f.id]||[];
+  $('flowName').textContent=f.name;$('flowDesc').textContent=f.desc;
+  const done=f.steps.filter((s,i)=>p[i]).length;$('flowBar').style.width=(done/f.steps.length*100)+'%';$('flowPct').textContent=`${done} / ${f.steps.length}단계 완료`;
+  const ol=$('steps');ol.replaceChildren();
+  f.steps.forEach((s,i)=>{const li=el('li',null,p[i]?'done':'');li.append(el('span',String(i+1),'sn'));const c=el('div');c.append(el('h4',s.t));
+    const meta=el('p',null,'uses');meta.style.margin='0';const badge={a:['AI ①',''],b:['AI ② (다른 회사)','b'],c:['직접·검색 AI','c']}[s.ai];meta.append(el('span',badge[0],'aibadge '+badge[1]));
+    if(s.ids.length)meta.append(document.createTextNode('블록: '+s.ids.map(id=>(data.find(x=>x.id===id)||{name:id+'(삭제됨)'}).name).join(' + ')));c.append(meta);
+    c.append(el('p',s.note,'note'));if(s.paste)c.append(el('p','붙여 넣을 것: '+s.paste,'uses'));
+    const bar=el('div',null,'stepbar');
+    if(s.ids.length){bar.append(btn(`${i+1}단계 질문 복사`,()=>{const u=unfilled(s.ids);copyText(compose(s.ids,{header:`[릴레이 · ${f.name} · ${i+1}/${f.steps.length}단계: ${s.t}]`,paste:s.paste}),`릴레이 ${f.name} ${i+1}단계`).then(ok=>{if(ok&&u.length)notify('복사했어요. 단, 빈칸 '+u.join(', ')+'이(가) 비어 있습니다.')})},'btn red'));
+      bar.append(btn('조판대에 펼치기',()=>{selection=s.ids.filter(id=>data.some(x=>x.id===id));render();generate();$('press').scrollIntoView({behavior:'smooth'})},'btn ghost'))}
+    const lab=el('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!p[i];cb.onchange=()=>{const pr=store.get(RELAY,{})||{};const arr=pr[f.id]||[];arr[i]=cb.checked;pr[f.id]=arr;store.set(RELAY,pr);renderRelay()};lab.append(cb,document.createTextNode('완료'));bar.append(lab);
+    c.append(bar);li.append(c);ol.append(li)});
+  $('statFlows').textContent=flows.length}
+$('relayReset').onclick=()=>{const pr=store.get(RELAY,{})||{};delete pr[curFlow];store.set(RELAY,pr);renderRelay();notify('진행 상황을 초기화했습니다.')};
+
+/* ───────── 편집 ───────── */
+const dlg=$('editor');if(typeof dlg.showModal!=='function'){dlg.showModal=()=>dlg.setAttribute('open','');dlg.close=()=>dlg.removeAttribute('open')}
+function edit(id){editing=id;const p=data.find(x=>x.id===id);$('editorTitle').textContent=p?'블록 편집':'블록 추가';for(const k of ['name','group','desc','body'])$(k).value=p?(p[k]||''):'';dlg.showModal();$('name').focus()}
+$('editForm').onsubmit=e=>{e.preventDefault();const old=data.find(x=>x.id===editing);const p={id:editing||('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2)),fav:old?old.fav:false};for(const k of ['name','group','desc','body'])p[k]=$(k).value.trim();
+  if(!p.name||!p.group||!p.body){notify('이름, 분류, 내용은 반드시 입력하세요.');return}
+  if(editing)data=data.map(x=>x.id===editing?p:x);else data.push(p);save();dlg.close();$('search').value='';favorites=false;$('favFilter').textContent='☆ 즐겨찾기만';$('favFilter').setAttribute('aria-pressed','false');cat='';render();generate();renderRelay();notify('저장했습니다.')};
+$('cancel').onclick=()=>dlg.close();$('add').onclick=()=>edit(null);
+$('search').oninput=render;
+$('favFilter').onclick=()=>{favorites=!favorites;$('favFilter').textContent=favorites?'★ 즐겨찾기만':'☆ 즐겨찾기만';$('favFilter').setAttribute('aria-pressed',String(favorites));render()};
+$('clearSelection').onclick=()=>{selection=[];render();generate()};
+for(const id of ['task','context','audience','format','common','reusable']){$(id).addEventListener('input',generate);$(id).addEventListener('change',generate)}
+$('task').addEventListener('input',()=>{if(diag.type&&diag.amb!==null&&diag.stake!==null)diagResult()});
+$('output').oninput=()=>{length()};$('generate').onclick=generate;
+
+/* 자주 쓰는 조합 */
+for(const [name,ids] of presets)$('quick').append(btn(name,()=>{selection=ids.filter(id=>data.some(p=>p.id===id));render();generate();if(!selection.length)notify('해당 기본 블록이 삭제되었습니다. 목록에서 직접 고르세요.');else if(window.innerWidth<900)notify(selection.length+'개 블록을 조판대에 올렸습니다. 아래 조판대에서 확인하세요.')},'chip'));
+
+/* ───────── 백업 ───────── */
+$('export').onclick=()=>{const b=new Blob([JSON.stringify({version:1,prompts:data},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(b);a.download='ai_prompt_backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>10000000)throw Error();const x=JSON.parse(await f.text());if(x.version!==1||!valid(x.prompts))throw Error();if(confirm('현재 목록을 백업 파일의 '+x.prompts.length+'개 항목으로 교체할까요?')){data=x.prompts.map(normalize);selection=[];save();render();generate();renderRelay();renderBanner();notify('가져오기 완료')}}catch(e){notify('올바른 작업실 JSON 백업 파일이 아닙니다.')}finally{$('file').value=''}};
+$('reset').onclick=()=>{if(confirm('추가·수정·즐겨찾기를 모두 지우고 기본 목록으로 돌아갈까요? 먼저 백업을 권장합니다.')){data=clone(base);selection=[];known=base.map(b=>b.id);store.set(KNOWN,known);save();render();generate();renderRelay();renderBanner();notify('초기화 완료')}};
+
+/* 모바일 하단 도크: 조판대가 보이면 숨김 */
+if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>$('dock').classList.toggle('away',e.isIntersecting)),{threshold:.15}).observe($('press'))}
+
+renderBanner();renderDiag();render();generate();renderRelay();renderHist();
+})();
+</script>
+</body>
+</html>
